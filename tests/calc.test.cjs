@@ -10,9 +10,10 @@ function close(actual, expected) {
 
 test('default plans produce the advertised annual profits and coverage', () => {
   const free = calculatePlan(plans.free, { principalUsd: 10000, installmentUsd: 1000, commissionPct: 0 });
-  close(free.annualGross, 3960);
-  close(free.annualNet, 3960);
-  close(free.coveragePct, 99);
+  close(free.quarterlyGross, 1000);
+  close(free.annualGross, 4000);
+  close(free.annualNet, 4000);
+  close(free.coveragePct, 100);
 
   const risky20 = calculatePlan(plans.risky20, { principalUsd: 10000, installmentUsd: 1000, commissionPct: 20 });
   close(risky20.annualGross, 5400);

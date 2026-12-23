@@ -13,7 +13,7 @@
       index: '۰۱',
       name: 'طرح فری‌ریسک',
       rateLabel: 'سود ماهانه ۳.۳٪ — بدون ریسک',
-      monthlyRate: 0.033,
+      monthlyRate: 0.1 / 3, // 10% per quarter, shown as 3.3% monthly
       commissionKey: 'commissionFree',
       collateralPct: 140,
       contractHref: 'assets/contracts/free-risk.pdf',

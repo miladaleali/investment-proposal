@@ -264,12 +264,16 @@
       }
 
       const width = Math.max(0, Math.min(100, result.coveragePct));
+      const quarterlyCommission = result.quarterlyGross - result.quarterlyNet;
+      const grossPct = (result.quarterlyGross / principalUsd) * 100;
 
       return `<span class="value-main">${faPercent(result.coveragePct)}</span>
         <span class="meter" aria-hidden="true"><span class="meter__fill" style="width: ${width.toFixed(1)}%"></span></span>
         <span class="value-sub">
-          <span class="sub-line">سود خالص ۳ماهه: <b>${faAmount(result.quarterlyNet, 'دلار')}</b></span>
-          <span class="sub-line">قسط هر ۳ ماه: <b>${faAmount(installmentUsd, 'دلار')}</b></span>
+          <span class="sub-line">سود ناخالص: <b>${faAmount(result.quarterlyGross, 'دلار')}</b> (${faPercent(grossPct)})</span>
+          <span class="sub-line">کمیسیون: <b>${faAmount(quarterlyCommission, 'دلار')}</b> (${faPercent(result.commissionPct)})</span>
+          <span class="sub-line">سود خالص: <b>${faAmount(result.quarterlyNet, 'دلار')}</b></span>
+          <span class="sub-line">قسط: <b>${faAmount(installmentUsd, 'دلار')}</b></span>
         </span>`;
     };
 
@@ -317,7 +321,7 @@
     board.innerHTML = [
       head,
       row('۰۱', 'مبلغ سرمایه‌گذاری', 'معادل دلار', [investmentCell, investmentCell, investmentCell]),
-      row('۰۲', 'پوشش قسط هر ۳ ماه', 'سود خالص سه‌ماهه ÷ مبلغ قسط', results.map(coverageCell)),
+      row('۰۲', 'پوشش قسط هر ۳ ماه', 'سود خالص (پس از کسر کمیسیون) ÷ مبلغ قسط', results.map(coverageCell)),
       row('۰۳', 'سود ساخته‌شده', 'ناخالص و خالص — سالانه', results.map(profitCell)),
       row('۰۴', 'وثیقه', 'درصدی از اصل سرمایه', PLANS.map(collateralCell)),
       row('۰۵', 'پیش‌نویس قرارداد', 'فایل PDF', PLANS.map(contractCell)),
@@ -381,6 +385,14 @@
     return `<rect x="${(x - 4.6).toFixed(1)}" y="${(y - 4.6).toFixed(1)}" width="9.2" height="9.2" fill="${color}" ${stroke}/>`;
   }
 
+  function desktopChartHeight() {
+    if (window.innerHeight < 700) return 160;
+    if (window.innerHeight < 760) return 190;
+    if (window.innerHeight < 860) return 220;
+    if (window.innerHeight < 1000) return 250;
+    return 280;
+  }
+
   function drawChart() {
     if (!chartCanvas) return;
 
@@ -400,7 +412,7 @@
     lastChartWidth = width;
 
     const narrow = width < 560;
-    const height = narrow ? 290 : 330;
+    const height = window.innerWidth > 980 ? desktopChartHeight() : (narrow ? 290 : 330);
     const series = chartState.series;
     const maxRaw = Math.max(...series.flatMap((item) => item.values));
     const maxValue = Math.max(100, maxRaw);
@@ -658,6 +670,15 @@
       if (!(event.target instanceof Node) || !chartCanvas.contains(event.target)) hideChartTooltip();
     });
   }
+
+  let resizeFrame = null;
+  window.addEventListener('resize', () => {
+    if (resizeFrame) return;
+    resizeFrame = window.requestAnimationFrame(() => {
+      resizeFrame = null;
+      if (chartState.valid) drawChart();
+    });
+  });
 
   if (chartCanvas && 'ResizeObserver' in window) {
     const observer = new ResizeObserver(() => {

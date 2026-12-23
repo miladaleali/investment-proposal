@@ -870,8 +870,19 @@ img {
   color: var(--muted);
 }
 
+.board-row--head {
+  position: sticky;
+  top: calc(var(--header-h) + 1px);
+  z-index: 20;
+}
+
 .board-row--head > * {
   justify-content: flex-start;
+  border-bottom: 1px solid var(--line);
+}
+
+.board-row--head + .board-row > * {
+  border-top: 0;
 }
 
 .cell {

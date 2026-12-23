@@ -2115,6 +2115,7 @@ img {
 
   .profit-item {
     flex-direction: column;
+    align-items: flex-start;
     column-gap: 0;
   }
 

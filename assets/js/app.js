@@ -456,10 +456,10 @@
 
     const crosshair = '<line class="chart-crosshair" x1="0" y1="0" x2="0" y2="0" stroke="rgba(0,0,0,.35)" stroke-width="1" stroke-dasharray="3 4"/>';
 
-    const tableHead = QUARTER_LABELS.map((label) => `<th scope="col">${label}</th>`).join('');
+    const tableHead = QUARTER_LABELS.map((label) => `<th scope="col"><span dir="rtl">${label}</span></th>`).join('');
     const tableRows = series.map((item, index) => `
       <tr>
-        <th scope="row"><span class="legend-mark ${LEGEND_MARK_CLASSES[index]}" aria-hidden="true"></span>${SHORT_PLAN_NAMES[index]}</th>
+        <th scope="row"><span class="legend-mark ${LEGEND_MARK_CLASSES[index]}" aria-hidden="true"></span><span dir="rtl">${SHORT_PLAN_NAMES[index]}</span></th>
         ${item.values.map((value) => `<td>${faPercent(value)}</td>`).join('')}
       </tr>`).join('');
     const table = `<div class="chart-table-wrap">

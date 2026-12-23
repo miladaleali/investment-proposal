@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>طرح پیشنهادی سرمایه‌گذاری کایسا</title>
+  <meta name="description" content="مقایسهٔ چشم‌انداز یک‌سالهٔ طرح‌های سرمایه‌گذاری کایسا بر اساس مبلغ سرمایه‌گذاری و قسط سه‌ماههٔ شما.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="caissaLogo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" aria-label="Caissa — طرح پیشنهادی سرمایه‌گذاری">
+        <span class="brand__name" lang="en" dir="ltr">Caissa</span>
+        <img class="brand__logo" src="caissaLogo.svg" alt="" width="25" height="31">
+        <span class="brand__divider" aria-hidden="true"></span>
+        <span class="brand__desc">طرح پیشنهادی سرمایه‌گذاری</span>
+      </a>
+      <div class="header-meta">
+        <span class="header-meta__square" aria-hidden="true"></span>
+        <span>افق سرمایه‌گذاری: ۱۲ ماه</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">پیشنهاد سرمایه‌گذاری — افق یک‌ساله</p>
+          <h1 id="page-title">طرح پیشنهادی<br>سرمایه‌گذاری <span class="mark">کایسا</span></h1>
+          <p class="hero__lede">مبلغ سرمایه‌گذاری و قسط سه‌ماههٔ خود را وارد کنید تا چشم‌انداز یک‌سالهٔ سه طرح سرمایه‌گذاری را کنار هم ببینید و مقایسه کنید.</p>
+          <div class="hero__actions">
+            <a class="btn" href="#inputs">ورود اطلاعات سرمایه‌گذاری <span class="btn__arrow btn__arrow--down" aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#comparison">مشاهدهٔ جدول مقایسه</a>
+          </div>
+          <div class="hero__facts" aria-label="نکات کلی طرح">
+            <div class="fact">
+              <span class="fact__value">۳ طرح</span>
+              <span class="fact__label">طرح‌های قابل مقایسه</span>
+            </div>
+            <div class="fact">
+              <span class="fact__value">۱۲ ماه</span>
+              <span class="fact__label">افق سرمایه‌گذاری</span>
+            </div>
+            <div class="fact">
+              <span class="fact__value">۴ قسط</span>
+              <span class="fact__label">اقساط سه‌ماهه در سال</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero__visual" aria-label="خلاصهٔ سه طرح سرمایه‌گذاری">
+          <div class="hero__visual-top">
+            <img class="hero__logo" src="caissaLogo.svg" alt="" width="46" height="57">
+            <span class="hero__stamp" lang="en" dir="ltr">KAISSA<br>INVESTMENT<br>PROPOSAL</span>
+          </div>
+          <ul class="hero-plans">
+            <li>
+              <span class="hero-plan__label">طرح فری‌ریسک</span>
+              <span class="hero-plan__value">۳.۳٪ <small>ماهانه</small></span>
+            </li>
+            <li>
+              <span class="hero-plan__label">طرح ریسکی ۲۰٪</span>
+              <span class="hero-plan__value">۴.۵٪ <small>ماهانه</small></span>
+            </li>
+            <li>
+              <span class="hero-plan__label">طرح ریسکی ۳۰٪</span>
+              <span class="hero-plan__value">۵.۶٪ <small>ماهانه</small></span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="inputs" id="inputs" aria-labelledby="inputs-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title">
+            <span class="section-index" aria-hidden="true">۰۱</span>
+            <div>
+              <h2 id="inputs-title">ورودی‌های سرمایه‌گذاری</h2>
+              <p class="section-desc">مبلغ سرمایه و قسط سه‌ماههٔ خود را وارد کنید؛ واحد پول هر کدام را می‌توانید جداگانه انتخاب کنید. نتایج بلافاصله به‌روز می‌شوند.</p>
+            </div>
+          </div>
+        </div>
+
+        <form class="form" id="investment-form" novalidate>
+          <div class="form__grid">
+            <div class="field">
+              <label class="field__label" for="principal"><span class="field__tag" aria-hidden="true">۰۱</span> مبلغ سرمایه‌گذاری</label>
+              <div class="money-box">
+                <input id="principal" name="principal" type="text" inputmode="decimal" autocomplete="off" value="10000" aria-describedby="principal-msg">
+                <div class="currency-toggle" role="group" aria-label="واحد پول مبلغ سرمایه‌گذاری">
+                  <button type="button" class="currency-btn is-active" data-field="principal" data-currency="usd" aria-pressed="true">دلار</button>
+                  <button type="button" class="currency-btn" data-field="principal" data-currency="toman" aria-pressed="false">تومان</button>
+                </div>
+              </div>
+              <p class="field-msg" id="principal-msg" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="installment"><span class="field__tag" aria-hidden="true">۰۲</span> مبلغ اقساط هر ۳ ماه</label>
+              <div class="money-box">
+                <input id="installment" name="installment" type="text" inputmode="decimal" autocomplete="off" value="1000" aria-describedby="installment-msg">
+                <div class="currency-toggle" role="group" aria-label="واحد پول مبلغ اقساط">
+                  <button type="button" class="currency-btn is-active" data-field="installment" data-currency="usd" aria-pressed="true">دلار</button>
+                  <button type="button" class="currency-btn" data-field="installment" data-currency="toman" aria-pressed="false">تومان</button>
+                </div>
+              </div>
+              <p class="field-msg" id="installment-msg" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <details class="settings" open>
+            <summary class="settings__summary">
+              <span>نرخ دلار و کمیسیون‌ها <span class="settings__hint">قابل تنظیم</span></span>
+            </summary>
+            <div class="settings__grid">
+              <div class="field field--compact">
+                <label class="field__label" for="fx">نرخ دلار به تومان</label>
+                <div class="small-box">
+                  <input id="fx" name="fx" type="text" inputmode="decimal" autocomplete="off" value="290000" aria-describedby="fx-msg">
+                  <span class="suffix">تومان</span>
+                </div>
+                <p class="field-msg field-msg--sm" id="fx-msg" aria-live="polite"></p>
+              </div>
+              <div class="field field--compact">
+                <label class="field__label" for="commission-free">کمیسیون طرح فری‌ریسک</label>
+                <div class="small-box">
+                  <input id="commission-free" name="commission-free" type="text" inputmode="decimal" autocomplete="off" value="0" aria-describedby="commission-free-msg">
+                  <span class="suffix">درصد</span>
+                </div>
+                <p class="field-msg field-msg--sm" id="commission-free-msg" aria-live="polite"></p>
+              </div>
+              <div class="field field--compact">
+                <label class="field__label" for="commission-20">کمیسیون طرح ریسکی ۲۰٪</label>
+                <div class="small-box">
+                  <input id="commission-20" name="commission-20" type="text" inputmode="decimal" autocomplete="off" value="20" aria-describedby="commission-20-msg">
+                  <span class="suffix">درصد</span>
+                </div>
+                <p class="field-msg field-msg--sm" id="commission-20-msg" aria-live="polite"></p>
+              </div>
+              <div class="field field--compact">
+                <label class="field__label" for="commission-30">کمیسیون طرح ریسکی ۳۰٪</label>
+                <div class="small-box">
+                  <input id="commission-30" name="commission-30" type="text" inputmode="decimal" autocomplete="off" value="25" aria-describedby="commission-30-msg">
+                  <span class="suffix">درصد</span>
+                </div>
+                <p class="field-msg field-msg--sm" id="commission-30-msg" aria-live="polite"></p>
+              </div>
+            </div>
+          </details>
+
+          <div class="form__actions">
+            <button class="btn" type="submit">مشاهدهٔ مقایسه <span class="btn__arrow" aria-hidden="true">←</span></button>
+            <p class="form__note">محاسبات فقط در مرورگر شما انجام می‌شود و اطلاعاتی ارسال نمی‌گردد.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="compare" id="comparison" aria-labelledby="compare-title">
+      <div class="container">
+        <div class="section-head section-head--compare">
+          <div class="section-title">
+            <span class="section-index" aria-hidden="true">۰۲</span>
+            <div>
+              <h2 id="compare-title">چشم‌انداز یک ساله</h2>
+              <p class="section-desc">همهٔ مبالغ این بخش به دلار است؛ سه طرح کنار هم با فرض سود سادهٔ ماهانه روی اصل سرمایه و پوشش قسط بر مبنای سود خالص سه‌ماهه.</p>
+            </div>
+          </div>
+          <div class="summary-chips" aria-label="خلاصهٔ ورودی‌های شما">
+            <div class="summary-chip">
+              <span>سرمایهٔ شما</span>
+              <strong id="summary-principal">—</strong>
+            </div>
+            <div class="summary-chip">
+              <span>قسط هر ۳ ماه</span>
+              <strong id="summary-installment">—</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="board" id="board" role="table" aria-label="مقایسهٔ طرح‌های سرمایه‌گذاری کایسا">
+          <noscript>برای مشاهدهٔ مقایسه، جاوااسکریپت مرورگر را فعال کنید.</noscript>
+        </div>
+
+        <div class="board-note">
+          <p><strong>روش محاسبه:</strong> همهٔ مبالغ این بخش به دلار است. سود سالانه با فرض سود سادهٔ ماهانه روی اصل سرمایه محاسبه می‌شود و کمیسیون از سود کسر می‌گردد. پوشش قسط هر ۳ ماه برابر است با سود خالص سه‌ماهه تقسیم بر مبلغ همان قسط.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="growth" id="growth" aria-labelledby="growth-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title">
+            <span class="section-index" aria-hidden="true">۰۳</span>
+            <div>
+              <h2 id="growth-title">پوشش قسط با رشد دلار</h2>
+              <p class="section-desc">نرخ رشد مرکب ماهانهٔ دلار را وارد کنید تا سهم پوشش قسط هر ۳ ماه توسط سود خالص سه طرح، در پایان چهار دورهٔ سه‌ماهه ببینید.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="growth-layout">
+          <aside class="growth-panel" aria-label="تنظیم نرخ رشد دلار">
+            <p class="growth-panel__kicker">پارامتر نمودار</p>
+            <h3 class="growth-panel__title">نرخ رشد دلار</h3>
+            <div class="field field--growth">
+              <label class="field__label" for="fx-growth">نرخ رشد ماهانهٔ دلار (مرکب)</label>
+              <div class="small-box small-box--lg">
+                <input id="fx-growth" name="fx-growth" type="text" inputmode="decimal" autocomplete="off" value="3" aria-describedby="fx-growth-msg">
+                <span class="suffix">درصد</span>
+              </div>
+              <p class="field-msg field-msg--sm" id="fx-growth-msg" aria-live="polite"></p>
+            </div>
+            <p class="growth-panel__note">نرخ رشد به‌صورت ماهانه و مرکب روی نرخ دلار اعمال می‌شود و پوشش قسط در پایان هر دورهٔ سه‌ماهه محاسبه می‌گردد.</p>
+            <a class="text-link growth-panel__link" href="#inputs">ویرایش سرمایه و قسط</a>
+          </aside>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <div>
+                <h3 class="chart-title">سهم پوشش قسط در پایان هر دوره</h3>
+                <p class="chart-subtitle">سود خالص سه‌ماهه با نرخ دلار پایان همان دوره به تومان تبدیل و بر قسط ثابت تقسیم می‌شود.</p>
+              </div>
+              <ul class="chart-legend" aria-label="راهنمای نمودار">
+                <li><span class="legend-mark legend-mark--square" aria-hidden="true"></span>طرح فری‌ریسک</li>
+                <li><span class="legend-mark legend-mark--diamond" aria-hidden="true"></span>طرح ریسکی ۲۰٪</li>
+                <li><span class="legend-mark legend-mark--triangle" aria-hidden="true"></span>طرح ریسکی ۳۰٪</li>
+                <li><span class="legend-mark legend-mark--dashed" aria-hidden="true"></span>پوشش کامل ۱۰۰٪</li>
+              </ul>
+            </div>
+            <div class="chart-canvas" id="growth-chart">
+              <div class="chart-empty">برای رسم نمودار، نرخ رشد دلار را وارد کنید.</div>
+            </div>
+          </div>
+        </div>
+
+        <p class="board-note growth-note"><strong>فرض محاسبه:</strong> ارزش تومانی قسط در طول سال ثابت در نظر گرفته شده است؛ رشد دلار باعث می‌شود سود خالص دلاری هر دوره به تومانِ بیشتری تبدیل شود و سهم بیشتری از قسط را بپوشاند.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="footer-brand">
+        <img class="footer-logo" src="caissaLogo.svg" alt="" width="20" height="25">
+        <span>کایسا — طرح پیشنهادی سرمایه‌گذاری</span>
+      </div>
+      <p class="footer-meta">چشم‌انداز یک‌ساله — سه طرح سرمایه‌گذاری</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/calc.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

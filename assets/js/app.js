@@ -13,6 +13,10 @@
   const QUARTER_LABELS = ['ماه ۳', 'ماه ۶', 'ماه ۹', 'ماه ۱۲'];
   const FIELD_ORDER = ['principal', 'installment', 'fx', 'commissionFree', 'commission20', 'commission30'];
   const COMMISSION_KEYS = ['commissionFree', 'commission20', 'commission30'];
+  const INQUIRY_PEOPLE = [
+    { name: 'سعید صفری', nationalId: '۰۳۱۱۰۲۷۹۳۸' },
+    { name: 'رضا صفری', nationalId: '۰۴۵۲۸۰۶۱۸۶' },
+  ];
 
   const form = document.getElementById('investment-form');
   const board = document.getElementById('board');
@@ -53,6 +57,7 @@
     submitted: false,
   };
   let coverageDetailsOpen = false;
+  let inquiryDetailsOpen = false;
 
   const faMoneyFormat = new Intl.NumberFormat('fa-IR', { maximumFractionDigits: 2 });
   const faPercentFormat = new Intl.NumberFormat('fa-IR', { maximumFractionDigits: 1 });
@@ -432,11 +437,49 @@
           </div>`).join('')}
       </div>`;
 
+    const inquiryBand = `
+      <div class="inquiry-detail-band${inquiryDetailsOpen ? ' is-open' : ''}" id="inquiry-details-band" aria-hidden="${!inquiryDetailsOpen}">
+        <div class="inquiry-detail-band__inner">
+          <dl class="inquiry-list">
+            ${INQUIRY_PEOPLE.map((person) => `
+              <div class="inquiry-item">
+                <dt>${person.name}</dt>
+                <dd dir="ltr">${person.nationalId}</dd>
+              </div>`).join('')}
+          </dl>
+        </div>
+      </div>`;
+
+    const collateralBlock = `
+      <div class="collateral-block">
+        <div class="board-row board-row--collateral" role="row">
+          <div class="row-label" role="rowheader">
+            <span class="row-index">۰۳</span>
+            <span class="row-title">وثیقه</span>
+            <span class="row-sub row-subline">
+              <span>درصدی از اصل سرمایه</span>
+              <button type="button" class="inquiry-trigger" aria-expanded="${inquiryDetailsOpen}" aria-controls="inquiry-details-band" aria-label="${inquiryDetailsOpen ? 'بستن کد ملی جهت استعلام' : 'نمایش کد ملی جهت استعلام'}">
+                <span class="inquiry-trigger__text">کد ملی جهت استعلام</span>
+                <svg class="inquiry-trigger__icon" viewBox="0 0 12 8" width="10" height="7" aria-hidden="true" focusable="false">
+                  <path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/>
+                </svg>
+              </button>
+            </span>
+          </div>
+          <div class="collateral-panel" role="none">
+            ${inquiryBand}
+            <div class="collateral-metrics">
+              ${PLANS.map((plan, i) => `<div class="cell collateral-metric ${PLAN_CLASSES[i]}" role="cell">${collateralCell(plan)}</div>`).join('')}
+            </div>
+          </div>
+        </div>
+      </div>`;
+
     board.innerHTML = [
       head,
       coverageRow,
       row('۰۲', 'سود ساخته‌شده', 'ناخالص و خالص — سالانه', results.map(profitCell)),
-      row('۰۳', 'وثیقه', 'درصدی از اصل سرمایه', PLANS.map(collateralCell)),
+      collateralBlock,
       row('۰۴', 'پیش‌نویس قرارداد', 'فایل PDF', PLANS.map(contractCell)),
     ].join('');
 
@@ -1255,6 +1298,20 @@
   if (board) {
     board.addEventListener('click', (event) => {
       if (!(event.target instanceof Element)) return;
+
+      const inquiryToggle = event.target.closest('.inquiry-trigger');
+      if (inquiryToggle) {
+        const band = document.getElementById(inquiryToggle.getAttribute('aria-controls') || '');
+        if (!band) return;
+
+        inquiryDetailsOpen = !inquiryDetailsOpen;
+        inquiryToggle.setAttribute('aria-expanded', String(inquiryDetailsOpen));
+        inquiryToggle.setAttribute('aria-label', inquiryDetailsOpen ? 'بستن کد ملی جهت استعلام' : 'نمایش کد ملی جهت استعلام');
+        band.classList.toggle('is-open', inquiryDetailsOpen);
+        band.setAttribute('aria-hidden', String(!inquiryDetailsOpen));
+        return;
+      }
+
       const toggle = event.target.closest('.coverage-chevron');
       if (!toggle) return;
       const band = document.getElementById(toggle.getAttribute('aria-controls') || '');
@@ -1270,6 +1327,7 @@
 
   if (inputsFold) {
     inputsFold.addEventListener('toggle', syncInputsFold);
+    inputsFold.open = window.matchMedia('(min-width: 981px)').matches;
     syncInputsFold();
   }
 

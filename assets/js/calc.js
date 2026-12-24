@@ -68,5 +68,29 @@
     return baseCoveragePct * Math.pow(1 + monthlyGrowthPct / 100, quarter * 3);
   }
 
-  return { PLANS, calculatePlan, coverageAtQuarter };
+  function usdHistorySummary(rows, rateKey = 'endRate') {
+    if (!Array.isArray(rows) || rows.length < 2) return null;
+
+    const rates = rows.map((row) => Number(row[rateKey]));
+    if (rates.some((rate) => !(rate > 0))) return null;
+
+    const first = rates[0];
+    const last = rates[rates.length - 1];
+    const monthly = Math.pow(last / first, 1 / (rates.length - 1)) - 1;
+
+    return {
+      first,
+      last,
+      totalGrowthPct: (last / first - 1) * 100,
+      multiple: last / first,
+      periods: {
+        monthlyPct: monthly * 100,
+        quarterlyPct: (Math.pow(1 + monthly, 3) - 1) * 100,
+        semiannualPct: (Math.pow(1 + monthly, 6) - 1) * 100,
+        annualPct: (Math.pow(1 + monthly, 12) - 1) * 100,
+      },
+    };
+  }
+
+  return { PLANS, calculatePlan, coverageAtQuarter, usdHistorySummary };
 });

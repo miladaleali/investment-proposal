@@ -1,7 +1,8 @@
 (() => {
   'use strict';
 
-  const { PLANS, calculatePlan, coverageAtQuarter } = window.KaissaCalc;
+  const { PLANS, calculatePlan, coverageAtQuarter, usdHistorySummary } = window.KaissaCalc;
+  const USD_HISTORY = Array.isArray(window.KaissaUsdHistory) ? window.KaissaUsdHistory : [];
 
   const PLAN_CLASSES = ['cell--free', 'cell--risky20', 'cell--risky30'];
   const SERIES_COLORS = ['#000000', '#a57a2a', '#a23b2a'];
@@ -16,8 +17,15 @@
   const form = document.getElementById('investment-form');
   const board = document.getElementById('board');
   const chartCanvas = document.getElementById('growth-chart');
-  const summaryPrincipal = document.getElementById('summary-principal');
+  const historyCanvas = document.getElementById('history-chart');
   const summaryInstallment = document.getElementById('summary-installment');
+  const inputsSection = document.getElementById('inputs');
+  const inputsFold = document.getElementById('inputs-fold');
+  const principalSliders = [
+    { input: document.getElementById('principal-slider'), output: document.getElementById('principal-slider-value') },
+    { input: document.getElementById('principal-slider-growth'), output: document.getElementById('principal-slider-value-growth') },
+  ].filter((slider) => slider.input && slider.output);
+  const fxGrowthValue = document.getElementById('fx-growth-value');
 
   const fields = {
     principal: document.getElementById('principal'),
@@ -44,14 +52,28 @@
     touched: new Set(),
     submitted: false,
   };
+  let coverageDetailsOpen = false;
 
   const faMoneyFormat = new Intl.NumberFormat('fa-IR', { maximumFractionDigits: 2 });
   const faPercentFormat = new Intl.NumberFormat('fa-IR', { maximumFractionDigits: 1 });
+  const faPercentOneFormat = new Intl.NumberFormat('fa-IR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const inputDecimalFormat = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
   const inputIntegerFormat = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
 
   const faAmount = (value, unit) => `${faMoneyFormat.format(value)}\u00a0${unit}`;
   const faPercent = (value) => `${faPercentFormat.format(value)}٪`;
+  const faPercentOne = (value) => `${faPercentOneFormat.format(value)}٪`;
+
+  const JALALI_MONTHS = ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'];
+
+  function toPersianDigits(value) {
+    return String(value).replace(/\d/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
+  }
+
+  function formatJalaliMonth(value) {
+    const [year, month] = String(value).split('-').map(Number);
+    return `${JALALI_MONTHS[month - 1]} ${toPersianDigits(year)}`;
+  }
 
   function normalizeDigits(value) {
     return String(value)
@@ -104,9 +126,9 @@
       }
     });
 
-    const growthError = growthPercent >= 0 && growthPercent <= 100
+    const growthError = growthPercent >= 0 && growthPercent <= 20
       ? ''
-      : 'نرخ رشد ماهانه را عددی بین ۰ تا ۱۰۰ وارد کنید.';
+      : 'نرخ رشد ماهانه را عددی بین ۰ تا ۲۰ وارد کنید.';
 
     const coreValid = !errors.principal && !errors.fx && !COMMISSION_KEYS.some((key) => errors[key]);
 
@@ -204,7 +226,7 @@
     if (growthError) {
       setMessage(
         'growth',
-        canShowError('growth') ? growthError : 'نرخ رشد مرکب ماهانه را به‌صورت درصد وارد کنید.',
+        canShowError('growth') ? growthError : 'نرخ رشد مرکب ماهانه را بین ۰ تا ۲۰ درصد تنظیم کنید.',
         canShowError('growth'),
       );
     } else {
@@ -214,11 +236,7 @@
   }
 
   function updateSummary(data) {
-    const { principalUsd, installmentUsd, installmentAmount, errors } = data;
-
-    summaryPrincipal.textContent = Number.isFinite(principalUsd) && principalUsd > 0
-      ? faAmount(principalUsd, 'دلار')
-      : '—';
+    const { installmentUsd, installmentAmount, errors } = data;
 
     if (errors.installment) {
       summaryInstallment.textContent = '—';
@@ -229,6 +247,70 @@
     } else {
       summaryInstallment.textContent = 'بدون قسط';
     }
+  }
+
+  function updatePrincipalSlider(data) {
+    if (!principalSliders.length) return;
+
+    const usd = data.principalUsd;
+    const valid = Number.isFinite(usd) && usd > 0;
+
+    principalSliders.forEach(({ input, output }) => {
+      if (!valid) {
+        output.textContent = '—';
+        input.removeAttribute('aria-valuetext');
+        return;
+      }
+
+      const min = Number(input.min);
+      const max = Number(input.max);
+      const clamped = Math.min(max, Math.max(min, usd));
+      input.value = String(clamped);
+      input.style.setProperty('--range-progress', `${(((clamped - min) / (max - min)) * 100).toFixed(2)}%`);
+      output.textContent = faAmount(usd, 'دلار');
+      input.setAttribute('aria-valuetext', faAmount(usd, 'دلار'));
+    });
+  }
+
+  function updateGrowthSlider(data) {
+    const slider = fields.growth;
+    if (!slider || slider.type !== 'range') return;
+
+    const min = Number(slider.min);
+    const max = Number(slider.max);
+    const value = data.growthPercent;
+
+    if (!Number.isFinite(value)) {
+      if (fxGrowthValue) fxGrowthValue.textContent = '—';
+      slider.removeAttribute('aria-valuetext');
+      return;
+    }
+
+    const clamped = Math.min(max, Math.max(min, value));
+    slider.style.setProperty('--range-progress', `${(((clamped - min) / (max - min)) * 100).toFixed(2)}%`);
+    const label = faPercent(value);
+    if (fxGrowthValue) fxGrowthValue.textContent = label;
+    slider.setAttribute('aria-valuetext', label);
+  }
+
+  function applyPrincipalFromSlider(slider) {
+    if (!slider) return;
+
+    const usd = parseNumber(slider.value);
+    if (!(usd > 0)) return;
+
+    const fx = parseNumber(fields.fx.value);
+    if (state.currency.principal === 'toman' && fx > 0) {
+      fields.principal.value = inputDecimalFormat.format(usd * fx);
+    } else {
+      if (state.currency.principal === 'toman') {
+        state.currency.principal = 'usd';
+        syncCurrencyButtons();
+      }
+      fields.principal.value = inputDecimalFormat.format(usd);
+    }
+
+    render();
   }
 
   function placeholderCell(text = 'ورودی‌ها را کامل کنید') {
@@ -252,30 +334,65 @@
       };
     });
 
-    const investmentCell = coreValid && Number.isFinite(principalUsd)
-      ? `<span class="value-main">${faAmount(principalUsd, 'دلار')}</span>`
-      : placeholderCell();
+    const hasCoverageDetails = coreValid && installmentValid && installmentUsd > 0;
 
-    const coverageCell = (result) => {
-      if (!coreValid) return placeholderCell();
-      if (!installmentValid) return placeholderCell('مبلغ قسط معتبر نیست');
-      if (!(installmentUsd > 0)) {
-        return '<span class="value-main">—</span><span class="value-sub">قسطی ثبت نشده است</span>';
+    const coverageMetric = (result, index) => {
+      let content;
+      if (!coreValid) {
+        content = placeholderCell();
+      } else if (!installmentValid) {
+        content = placeholderCell('مبلغ قسط معتبر نیست');
+      } else if (!(installmentUsd > 0)) {
+        content = '<span class="value-main">—</span><span class="value-sub">قسطی ثبت نشده است</span>';
+      } else {
+        const width = Math.max(0, Math.min(100, result.coveragePct));
+        content = `<span class="value-main">${faPercent(result.coveragePct)}</span>
+          <span class="meter" aria-hidden="true"><span class="meter__fill" style="width: ${width.toFixed(1)}%"></span></span>`;
       }
 
-      const width = Math.max(0, Math.min(100, result.coveragePct));
+      return `<div class="cell coverage-metric ${PLAN_CLASSES[index]}" role="cell">${content}</div>`;
+    };
+
+    const coverageDetail = (result, index) => {
       const quarterlyCommission = result.quarterlyGross - result.quarterlyNet;
       const grossPct = (result.quarterlyGross / principalUsd) * 100;
 
-      return `<span class="value-main">${faPercent(result.coveragePct)}</span>
-        <span class="meter" aria-hidden="true"><span class="meter__fill" style="width: ${width.toFixed(1)}%"></span></span>
+      return `<div class="cell coverage-detail ${PLAN_CLASSES[index]}" role="cell">
         <span class="value-sub">
           <span class="sub-line">سود ناخالص: <b>${faAmount(result.quarterlyGross, 'دلار')}</b> (${faPercent(grossPct)})</span>
           <span class="sub-line">کمیسیون: <b>${faAmount(quarterlyCommission, 'دلار')}</b> (${faPercent(result.commissionPct)})</span>
           <span class="sub-line">سود خالص: <b>${faAmount(result.quarterlyNet, 'دلار')}</b></span>
           <span class="sub-line">قسط: <b>${faAmount(installmentUsd, 'دلار')}</b></span>
-        </span>`;
+        </span>
+      </div>`;
     };
+
+    const coverageToggle = hasCoverageDetails ? `
+      <div class="coverage-detail-band${coverageDetailsOpen ? ' is-open' : ''}" id="coverage-details-band" aria-hidden="${!coverageDetailsOpen}">
+        <div class="coverage-detail-band__inner">
+          <div class="coverage-details__grid">${results.map(coverageDetail).join('')}</div>
+        </div>
+      </div>
+      <div class="coverage-toggle-row">
+        <button type="button" class="coverage-chevron" aria-expanded="${coverageDetailsOpen}" aria-controls="coverage-details-band" aria-label="${coverageDetailsOpen ? 'بستن جزئیات پوشش قسط' : 'نمایش جزئیات پوشش قسط'}">
+          <svg class="coverage-chevron__icon" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true" focusable="false">
+            <path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"/>
+          </svg>
+        </button>
+      </div>` : '';
+
+    const coverageRow = `
+      <div class="board-row board-row--coverage" role="row">
+        <div class="row-label" role="rowheader">
+          <span class="row-index">۰۱</span>
+          <span class="row-title">پوشش قسط هر ۳ ماه</span>
+          <span class="row-sub">سود خالص (پس از کسر کمیسیون) ÷ مبلغ قسط</span>
+        </div>
+        <div class="coverage-panel" role="none">
+          <div class="coverage-metrics">${results.map(coverageMetric).join('')}</div>
+          ${coverageToggle}
+        </div>
+      </div>`;
 
     const profitCell = (result) => {
       if (!coreValid) return placeholderCell();
@@ -283,15 +400,12 @@
       return `<div class="profit-pair">
           <div class="profit-item"><span class="profit-label">ناخالص</span><strong class="profit-value">${faAmount(result.annualGross, 'دلار')}</strong></div>
           <div class="profit-item"><span class="profit-label">خالص</span><strong class="profit-value">${faAmount(result.annualNet, 'دلار')}</strong></div>
-        </div>
-        <span class="value-sub"><span class="sub-line">کمیسیون ${faPercent(result.commissionPct)}: <b>${faAmount(result.annualCommission, 'دلار')}</b></span></span>`;
+        </div>`;
     };
 
-    const collateralCell = (plan) => `<span class="value-main">${faPercent(plan.collateralPct)}</span>
-      <span class="value-sub"><span class="sub-line">مبنای محاسبه: اصل سرمایه</span></span>`;
+    const collateralCell = (plan) => `<span class="value-main">${faPercent(plan.collateralPct)}</span>`;
 
-    const contractCell = (plan) => `<a class="download-link" href="${plan.contractHref}" target="_blank" rel="noopener" download>دریافت PDF <span aria-hidden="true">↓</span></a>
-      <span class="value-sub">${plan.contractNote}</span>`;
+    const contractCell = (plan) => `<a class="download-link" href="${plan.contractHref}" target="_blank" rel="noopener" download>دریافت PDF <span aria-hidden="true">↓</span></a>`;
 
     const row = (index, title, sub, cells) => `
       <div class="board-row" role="row">
@@ -320,11 +434,10 @@
 
     board.innerHTML = [
       head,
-      row('۰۱', 'مبلغ سرمایه‌گذاری', 'معادل دلار', [investmentCell, investmentCell, investmentCell]),
-      row('۰۲', 'پوشش قسط هر ۳ ماه', 'سود خالص (پس از کسر کمیسیون) ÷ مبلغ قسط', results.map(coverageCell)),
-      row('۰۳', 'سود ساخته‌شده', 'ناخالص و خالص — سالانه', results.map(profitCell)),
-      row('۰۴', 'وثیقه', 'درصدی از اصل سرمایه', PLANS.map(collateralCell)),
-      row('۰۵', 'پیش‌نویس قرارداد', 'فایل PDF', PLANS.map(contractCell)),
+      coverageRow,
+      row('۰۲', 'سود ساخته‌شده', 'ناخالص و خالص — سالانه', results.map(profitCell)),
+      row('۰۳', 'وثیقه', 'درصدی از اصل سرمایه', PLANS.map(collateralCell)),
+      row('۰۴', 'پیش‌نویس قرارداد', 'فایل PDF', PLANS.map(contractCell)),
     ].join('');
 
     return results;
@@ -349,7 +462,7 @@
       return { valid: false, message: 'برای محاسبهٔ پوشش قسط، مبلغ قسط هر ۳ ماه را وارد کنید.', series: [] };
     }
     if (data.growthError) {
-      return { valid: false, message: 'برای رسم نمودار، نرخ رشد ماهانهٔ دلار را عددی بین ۰ تا ۱۰۰ وارد کنید.', series: [] };
+      return { valid: false, message: 'برای رسم نمودار، نرخ رشد ماهانهٔ دلار را عددی بین ۰ تا ۲۰ وارد کنید.', series: [] };
     }
 
     const series = PLANS.map((plan, index) => ({
@@ -577,6 +690,407 @@
     showChartTooltip(nearest);
   }
 
+  let historyGeometry = null;
+  let historySvg = null;
+  let historyTooltip = null;
+  let historyCrosshair = null;
+  let historyMarker = null;
+  let activeHistoryIndex = null;
+  let lastHistoryWidth = 0;
+  let historyRangeYears = 5;
+  let historyRenderedValues = null;
+  let historySettleTimers = [];
+
+  const HISTORY_FLIP_GAP_MS = 180;
+  const HISTORY_FLIP_MS = 1000; // Keep in sync with .flip-cell animation duration.
+
+  function historyRowsForRange() {
+    return USD_HISTORY.slice(-historyRangeYears * 12);
+  }
+
+  function clearHistorySettleTimers() {
+    historySettleTimers.forEach((timer) => window.clearTimeout(timer));
+    historySettleTimers = [];
+  }
+
+  function flipCellHtml(oldDigit, newDigit, index) {
+    const delay = index * HISTORY_FLIP_GAP_MS;
+    return `<span class="flip-cell is-flipping" style="--flip-delay: ${delay}ms">
+      <span class="flip-face flip-face--old" aria-hidden="true">${oldDigit}</span>
+      <span class="flip-face flip-face--new">${newDigit}</span>
+    </span>`;
+  }
+
+  function flipNumberHtml(value, oldValue = null) {
+    const text = String(value);
+    if (!oldValue) return `<span class="flip-value" dir="ltr">${text}</span>`;
+
+    const oldText = String(oldValue);
+    const isDigit = (char) => /[۰-۹]/.test(char);
+    const structure = (input) => input.replace(/[۰-۹]/g, '#');
+
+    if (structure(oldText) === structure(text)) {
+      const oldDigits = Array.from(oldText).filter(isDigit);
+      let digitIndex = 0;
+      const inner = Array.from(text, (char) => {
+        if (isDigit(char)) {
+          const index = digitIndex;
+          digitIndex += 1;
+          return flipCellHtml(oldDigits[index], char, index);
+        }
+        return `<span class="flip-sep">${char}</span>`;
+      }).join('');
+      return `<span class="flip-value" dir="ltr" data-flip-max="${digitIndex - 1}" data-final="${text}">${inner}</span>`;
+    }
+
+    const parse = (input) => {
+      const hasPercent = input.endsWith('٪');
+      const body = hasPercent ? input.slice(0, -1) : input;
+      const parts = body.split('٫');
+      return { int: Array.from(parts[0]), frac: Array.from(parts[1] || ''), percent: hasPercent };
+    };
+    const oldParts = parse(oldText);
+    const newParts = parse(text);
+    const onlyDigits = (chars) => chars.every(isDigit);
+
+    if (!onlyDigits(oldParts.int) || !onlyDigits(oldParts.frac) || !onlyDigits(newParts.int) || !onlyDigits(newParts.frac)) {
+      return `<span class="flip-value" dir="ltr">${text}</span>`;
+    }
+
+    const maxInt = Math.max(oldParts.int.length, newParts.int.length);
+    const maxFrac = Math.max(oldParts.frac.length, newParts.frac.length);
+    const oldInt = Array(maxInt - oldParts.int.length).fill('').concat(oldParts.int);
+    const newInt = Array(maxInt - newParts.int.length).fill('').concat(newParts.int);
+    const oldFrac = oldParts.frac.concat(Array(maxFrac - oldParts.frac.length).fill(''));
+    const newFrac = newParts.frac.concat(Array(maxFrac - newParts.frac.length).fill(''));
+
+    let digitIndex = 0;
+    const inner = [];
+    for (let index = 0; index < maxInt; index += 1) {
+      inner.push(flipCellHtml(oldInt[index], newInt[index], digitIndex));
+      digitIndex += 1;
+    }
+    if (maxFrac > 0) {
+      inner.push('<span class="flip-sep">٫</span>');
+      for (let index = 0; index < maxFrac; index += 1) {
+        inner.push(flipCellHtml(oldFrac[index], newFrac[index], digitIndex));
+        digitIndex += 1;
+      }
+    }
+    if (oldParts.percent || newParts.percent) {
+      inner.push('<span class="flip-sep">٪</span>');
+    }
+
+    return `<span class="flip-value" dir="ltr" data-flip-max="${digitIndex - 1}" data-final="${text}">${inner.join('')}</span>`;
+  }
+
+  function scheduleHistorySettles() {
+    document.querySelectorAll('.history-panel .flip-value[data-flip-max]').forEach((flip) => {
+      const maxIndex = Number(flip.dataset.flipMax);
+      const delay = maxIndex * HISTORY_FLIP_GAP_MS + HISTORY_FLIP_MS + 60;
+      const timer = window.setTimeout(() => {
+        if (flip.isConnected) flip.textContent = flip.dataset.final;
+      }, delay);
+      historySettleTimers.push(timer);
+    });
+  }
+
+  function historyRangeCopy() {
+    const isFiveYears = historyRangeYears === 5;
+    return {
+      kicker: isFiveYears ? 'خلاصهٔ پنج سال' : 'خلاصهٔ دو سال',
+      totalLabel: isFiveYears ? 'رشد پنج‌ساله' : 'رشد دو‌ساله',
+    };
+  }
+
+  function renderHistorySummary(animate = false) {
+    const rows = historyRowsForRange();
+    const summary = usdHistorySummary(rows);
+    if (!summary) return;
+
+    const kicker = document.getElementById('history-panel-kicker');
+    const latestLabel = document.getElementById('history-latest-label');
+    const latestRate = document.getElementById('history-latest-rate');
+    const totalLabel = document.getElementById('history-total-label');
+    const totalGrowth = document.getElementById('history-total-growth');
+    const totalMultiple = document.getElementById('history-total-multiple');
+    const methodNote = document.getElementById('history-method-note');
+    const grid = document.getElementById('history-growth-grid');
+    if (!latestLabel || !latestRate || !totalLabel || !totalGrowth || !totalMultiple || !methodNote || !grid) return;
+
+    const copy = historyRangeCopy();
+    if (kicker) kicker.textContent = copy.kicker;
+    totalLabel.textContent = copy.totalLabel;
+
+    const canAnimate = animate
+      && Boolean(historyRenderedValues)
+      && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const previous = canAnimate ? historyRenderedValues : null;
+    clearHistorySettleTimers();
+
+    const periods = [
+      ['ماهانه', summary.periods.monthlyPct],
+      ['سه‌ماهه', summary.periods.quarterlyPct],
+      ['شش‌ماهه', summary.periods.semiannualPct],
+      ['سالانه', summary.periods.annualPct],
+    ];
+    const nextValues = {
+      latest: faMoneyFormat.format(summary.last),
+      growth: faPercentOne(summary.totalGrowthPct),
+      multiple: faPercentFormat.format(summary.multiple),
+      periods: periods.map(([, pct]) => faPercent(pct)),
+    };
+    historyRenderedValues = nextValues;
+
+    const latestMonth = formatJalaliMonth(rows[rows.length - 1].month);
+    latestLabel.textContent = `نرخ پایان ${latestMonth}`;
+    latestRate.innerHTML = `${flipNumberHtml(nextValues.latest, previous?.latest)} <small>تومان</small>`;
+    totalGrowth.innerHTML = flipNumberHtml(nextValues.growth, previous?.growth);
+    totalMultiple.innerHTML = flipNumberHtml(nextValues.multiple, previous?.multiple);
+    methodNote.textContent = `مبنا: نرخ پایان ماه دلار آزاد؛ رشد مرکب معادل بر پایهٔ ${toPersianDigits(rows.length - 1)} بازهٔ ماهانه از ${formatJalaliMonth(rows[0].month)} تا ${latestMonth}.`;
+
+    grid.innerHTML = periods.map(([label, pct], index) => {
+      const barWidth = Math.min(100, (pct / summary.periods.annualPct) * 100);
+      return `<div class="history-growth__item">
+        <dt>${label}</dt>
+        <dd>${flipNumberHtml(nextValues.periods[index], previous?.periods[index])}</dd>
+        <span class="history-growth__bar" aria-hidden="true"><span style="width: ${barWidth.toFixed(1)}%"></span></span>
+      </div>`;
+    }).join('');
+
+    if (previous) scheduleHistorySettles();
+  }
+
+  function setHistoryRange(years) {
+    if (![2, 5].includes(years) || years === historyRangeYears) return;
+    historyRangeYears = years;
+    document.querySelectorAll('.history-range__btn').forEach((button) => {
+      const active = Number(button.dataset.historyRange) === years;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    renderHistorySummary(true);
+  }
+
+  function historyChartHeight(width) {
+    if (window.innerWidth > 980) {
+      if (window.innerHeight < 700) return 240;
+      if (window.innerHeight < 760) return 270;
+      if (window.innerHeight < 860) return 300;
+      if (window.innerHeight < 1000) return 330;
+      return 370;
+    }
+    return width < 560 ? 290 : 330;
+  }
+
+  function drawHistoryChart() {
+    if (!historyCanvas) return;
+
+    const rows = USD_HISTORY;
+    if (rows.length < 2) {
+      historyCanvas.innerHTML = '<div class="chart-empty">دادهٔ تاریخی در دسترس نیست.</div>';
+      lastHistoryWidth = 0;
+      historyGeometry = null;
+      historySvg = null;
+      historyTooltip = null;
+      historyCrosshair = null;
+      historyMarker = null;
+      activeHistoryIndex = null;
+      return;
+    }
+
+    const width = Math.round(historyCanvas.clientWidth);
+    if (width < 10) return;
+    lastHistoryWidth = width;
+
+    const narrow = width < 560;
+    const height = historyChartHeight(width);
+    const months = rows.map((row) => row.month);
+    const rates = rows.map((row) => row.endRate);
+    const changes = rates.map((rate, index) => (index === 0 ? null : ((rate / rates[index - 1]) - 1) * 100));
+    const lastIndex = months.length - 1;
+    const maxRate = Math.max(...rates);
+    const tickTarget = height < 240 ? 4 : (narrow ? 5 : 6);
+    const step = niceStep(maxRate / tickTarget);
+    const yMax = Math.ceil(maxRate / step - 1e-9) * step;
+    const tickCount = Math.round(yMax / step);
+    const ticks = Array.from({ length: tickCount + 1 }, (_, index) => index * step);
+    const tickLabels = ticks.map((tick) => faMoneyFormat.format(tick));
+    const maxTickLength = Math.max(...tickLabels.map((label) => label.length));
+    const padLeft = Math.min(narrow ? 84 : 102, Math.max(narrow ? 44 : 52, maxTickLength * (narrow ? 6.4 : 7.2) + 12));
+    const padRight = narrow ? 16 : 20;
+    const padTop = narrow ? 18 : 20;
+    const padBottom = narrow ? 30 : 34;
+    const plotLeft = padLeft;
+    const plotRight = width - padRight;
+    const plotTop = padTop;
+    const plotBottom = height - padBottom;
+    const plotWidth = plotRight - plotLeft;
+    const plotHeight = plotBottom - plotTop;
+    const xOf = (index) => plotLeft + (index / lastIndex) * plotWidth;
+    const yOf = (value) => plotBottom - (value / yMax) * plotHeight;
+
+    const grid = ticks.map((tick, index) => {
+      const y = yOf(tick);
+      const line = index === 0
+        ? ''
+        : `<line x1="${plotLeft}" y1="${y.toFixed(1)}" x2="${plotRight}" y2="${y.toFixed(1)}" stroke="rgba(0,0,0,.11)" stroke-width="1"/>`;
+      const label = `<text x="${(plotLeft - 8).toFixed(1)}" y="${(y + 3.8).toFixed(1)}" text-anchor="end" font-size="${narrow ? 10.5 : 11.5}" fill="rgba(0,0,0,.62)">${tickLabels[index]}</text>`;
+      return line + label;
+    }).join('');
+
+    const yearTicks = [0, 12, 24, 36, 48, lastIndex]
+      .filter((index, position, all) => index <= lastIndex && all.indexOf(index) === position);
+
+    const verticalGrid = yearTicks.slice(1, -1).map((index) => `
+      <line x1="${xOf(index).toFixed(1)}" y1="${plotTop}" x2="${xOf(index).toFixed(1)}" y2="${plotBottom}" stroke="rgba(0,0,0,.06)" stroke-width="1"/>`).join('');
+
+    const points = rates.map((rate, index) => `${xOf(index).toFixed(1)},${yOf(rate).toFixed(1)}`).join(' ');
+
+    const area = `<polygon points="${plotLeft},${plotBottom} ${points} ${plotRight},${plotBottom}" fill="rgba(0,0,0,.055)"/>`;
+    const line = `<polyline points="${points}" fill="none" stroke="#000000" stroke-width="${narrow ? 2.2 : 2.6}" stroke-linejoin="miter" stroke-linecap="butt"/>`;
+
+    const axes = `
+      <line x1="${plotLeft}" y1="${plotTop}" x2="${plotLeft}" y2="${plotBottom}" stroke="rgba(0,0,0,.45)" stroke-width="1"/>
+      <line x1="${plotLeft}" y1="${plotBottom}" x2="${plotRight}" y2="${plotBottom}" stroke="rgba(0,0,0,.45)" stroke-width="1"/>`;
+
+    const xLabels = yearTicks.map((index) => {
+      const anchor = index === 0 ? 'start' : index === lastIndex ? 'end' : 'middle';
+      return `<text x="${xOf(index).toFixed(1)}" y="${(height - 10).toFixed(1)}" text-anchor="${anchor}" direction="rtl" font-size="${narrow ? 10.5 : 11.5}" fill="rgba(0,0,0,.66)">${toPersianDigits(months[index].slice(0, 4))}</text>`;
+    }).join('');
+
+    const crosshair = '<line class="chart-crosshair history-crosshair" x1="0" y1="0" x2="0" y2="0" stroke="rgba(0,0,0,.35)" stroke-width="1" stroke-dasharray="3 4"/>';
+    const marker = '<rect class="history-marker" x="-20" y="-20" width="10" height="10" fill="#000000" stroke="#f9f9f9" stroke-width="1.8"/>';
+
+    historyCanvas.innerHTML = `<svg class="chart-svg history-svg" tabindex="0" role="img" aria-label="نمودار نرخ دلار آزاد از ${formatJalaliMonth(months[0])} تا ${formatJalaliMonth(months[lastIndex])}؛ نرخ پایانی ${faAmount(rates[lastIndex], 'تومان')}" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
+      <title>روند نرخ دلار آزاد در پنج سال گذشته</title>
+      ${grid}
+      ${verticalGrid}
+      ${area}
+      ${axes}
+      ${line}
+      ${crosshair}
+      ${marker}
+      ${xLabels}
+    </svg><div class="chart-tooltip history-tooltip" aria-hidden="true" hidden></div>`;
+
+    historySvg = historyCanvas.querySelector('svg.history-svg');
+    historyTooltip = historyCanvas.querySelector('.history-tooltip');
+    historyCrosshair = historyCanvas.querySelector('.history-crosshair');
+    historyMarker = historyCanvas.querySelector('.history-marker');
+    activeHistoryIndex = null;
+    historyGeometry = {
+      xs: rates.map((_, index) => xOf(index)),
+      ys: rates.map((rate) => yOf(rate)),
+      plotTop,
+      plotBottom,
+      months,
+      rates,
+      changes,
+    };
+  }
+
+  function showHistoryTooltip(index) {
+    if (!historySvg || !historyTooltip || !historyGeometry) return;
+    if (activeHistoryIndex === index && !historyTooltip.hidden) return;
+
+    activeHistoryIndex = index;
+    const change = historyGeometry.changes[index];
+    const changeRow = index === 0
+      ? ''
+      : `<li><span class="chart-tooltip__plan">نسبت به ماه قبل</span><strong>${change >= 0 ? 'رشد' : 'افت'} ${faPercent(Math.abs(change))}</strong></li>`;
+
+    historyTooltip.innerHTML = `<p class="chart-tooltip__title">${formatJalaliMonth(historyGeometry.months[index])}</p>
+      <ul class="chart-tooltip__list">
+        <li><span class="chart-tooltip__plan"><span class="legend-mark legend-mark--square" aria-hidden="true"></span>نرخ پایان ماه</span><strong>${faAmount(historyGeometry.rates[index], 'تومان')}</strong></li>
+        ${changeRow}
+      </ul>`;
+    historyTooltip.hidden = false;
+
+    const svgRect = historySvg.getBoundingClientRect();
+    const canvasRect = historyCanvas.getBoundingClientRect();
+    const x = (svgRect.left - canvasRect.left) + historyGeometry.xs[index];
+    const tooltipWidth = historyTooltip.offsetWidth;
+    const preferredLeft = x > canvasRect.width / 2
+      ? x - tooltipWidth - 14
+      : x + 14;
+    const left = Math.min(Math.max(preferredLeft, 4), Math.max(4, canvasRect.width - tooltipWidth - 4));
+    historyTooltip.style.left = `${left}px`;
+    historyTooltip.style.top = `${(svgRect.top - canvasRect.top) + 8}px`;
+
+    historySvg.classList.add('is-hovering');
+    if (historyCrosshair) {
+      const cx = historyGeometry.xs[index];
+      historyCrosshair.setAttribute('x1', cx);
+      historyCrosshair.setAttribute('x2', cx);
+      historyCrosshair.setAttribute('y1', historyGeometry.plotTop);
+      historyCrosshair.setAttribute('y2', historyGeometry.plotBottom);
+    }
+    if (historyMarker) {
+      historyMarker.setAttribute('x', (historyGeometry.xs[index] - 5).toFixed(1));
+      historyMarker.setAttribute('y', (historyGeometry.ys[index] - 5).toFixed(1));
+    }
+  }
+
+  function hideHistoryTooltip() {
+    activeHistoryIndex = null;
+    if (historySvg) historySvg.classList.remove('is-hovering');
+    if (historyTooltip) historyTooltip.hidden = true;
+  }
+
+  function handleHistoryPointer(event) {
+    if (!historySvg || !historyGeometry) return;
+    const target = event.target;
+    if (!(target instanceof Element) || !target.closest('svg.history-svg')) {
+      hideHistoryTooltip();
+      return;
+    }
+
+    const rect = historySvg.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    if (y < -4 || y > rect.height + 4) {
+      hideHistoryTooltip();
+      return;
+    }
+
+    let nearest = 0;
+    let nearestDistance = Infinity;
+    historyGeometry.xs.forEach((cx, index) => {
+      const distance = Math.abs(cx - x);
+      if (distance < nearestDistance) {
+        nearestDistance = distance;
+        nearest = index;
+      }
+    });
+    showHistoryTooltip(nearest);
+  }
+
+  function handleHistoryKeydown(event) {
+    if (!historyGeometry) return;
+    const max = historyGeometry.months.length - 1;
+    let next;
+
+    if (event.key === 'Escape') {
+      hideHistoryTooltip();
+      return;
+    }
+    if (event.key === 'ArrowLeft') {
+      next = activeHistoryIndex === null ? max : Math.max(0, activeHistoryIndex - 1);
+    } else if (event.key === 'ArrowRight') {
+      next = activeHistoryIndex === null ? 0 : Math.min(max, activeHistoryIndex + 1);
+    } else if (event.key === 'Home') {
+      next = 0;
+    } else if (event.key === 'End') {
+      next = max;
+    } else {
+      return;
+    }
+
+    event.preventDefault();
+    showHistoryTooltip(next);
+  }
+
   function updateChart(data, results) {
     chartState = buildChartState(data, results);
     drawChart();
@@ -585,9 +1099,18 @@
   function render() {
     const data = readState();
     updateMessages(data);
+    updateGrowthSlider(data);
     updateSummary(data);
+    updatePrincipalSlider(data);
     const results = updateBoard(data);
     updateChart(data, results);
+  }
+
+  function syncInputsFold() {
+    if (!inputsFold || !inputsSection) return;
+    const open = inputsFold.open;
+    inputsSection.classList.toggle('is-open', open);
+    document.documentElement.classList.toggle('has-folded-inputs', !open);
   }
 
   function syncCurrencyButtons() {
@@ -605,9 +1128,11 @@
 
     input.addEventListener('blur', () => {
       state.touched.add(key);
-      const parsed = parseNumber(input.value);
-      if (Number.isFinite(parsed)) {
-        input.value = (key === 'fx' ? inputIntegerFormat : inputDecimalFormat).format(parsed);
+      if (input.type !== 'range') {
+        const parsed = parseNumber(input.value);
+        if (Number.isFinite(parsed)) {
+          input.value = (key === 'fx' ? inputIntegerFormat : inputDecimalFormat).format(parsed);
+        }
       }
       render();
     });
@@ -645,6 +1170,7 @@
   function formatAllInputs() {
     Object.keys(fields).forEach((key) => {
       const input = fields[key];
+      if (input.type === 'range') return;
       const parsed = parseNumber(input.value);
       if (Number.isFinite(parsed)) {
         input.value = (key === 'fx' ? inputIntegerFormat : inputDecimalFormat).format(parsed);
@@ -671,12 +1197,34 @@
     });
   }
 
+  if (historyCanvas) {
+    historyCanvas.addEventListener('pointermove', handleHistoryPointer);
+    historyCanvas.addEventListener('pointerdown', handleHistoryPointer);
+    historyCanvas.addEventListener('pointerleave', (event) => {
+      if (event.pointerType !== 'touch') hideHistoryTooltip();
+    });
+    historyCanvas.addEventListener('keydown', handleHistoryKeydown);
+    historyCanvas.addEventListener('focusin', (event) => {
+      if (event.target instanceof Element && event.target.closest('svg.history-svg') && activeHistoryIndex === null) {
+        showHistoryTooltip(USD_HISTORY.length - 1);
+      }
+    });
+    historyCanvas.addEventListener('focusout', (event) => {
+      const next = event.relatedTarget;
+      if (!(next instanceof Element) || !next.closest('svg.history-svg')) hideHistoryTooltip();
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (!(event.target instanceof Node) || !historyCanvas.contains(event.target)) hideHistoryTooltip();
+    });
+  }
+
   let resizeFrame = null;
   window.addEventListener('resize', () => {
     if (resizeFrame) return;
     resizeFrame = window.requestAnimationFrame(() => {
       resizeFrame = null;
       if (chartState.valid) drawChart();
+      drawHistoryChart();
     });
   });
 
@@ -689,6 +1237,53 @@
     window.addEventListener('resize', drawChart);
   }
 
+  if (historyCanvas && 'ResizeObserver' in window) {
+    const historyObserver = new ResizeObserver(() => {
+      if (Math.round(historyCanvas.clientWidth) !== lastHistoryWidth) drawHistoryChart();
+    });
+    historyObserver.observe(historyCanvas);
+  }
+
+  document.querySelectorAll('.history-range__btn').forEach((button) => {
+    button.addEventListener('click', () => setHistoryRange(Number(button.dataset.historyRange)));
+  });
+
+  principalSliders.forEach(({ input }) => {
+    input.addEventListener('input', () => applyPrincipalFromSlider(input));
+  });
+
+  if (board) {
+    board.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element)) return;
+      const toggle = event.target.closest('.coverage-chevron');
+      if (!toggle) return;
+      const band = document.getElementById(toggle.getAttribute('aria-controls') || '');
+      if (!band) return;
+
+      coverageDetailsOpen = !coverageDetailsOpen;
+      toggle.setAttribute('aria-expanded', String(coverageDetailsOpen));
+      toggle.setAttribute('aria-label', coverageDetailsOpen ? 'بستن جزئیات پوشش قسط' : 'نمایش جزئیات پوشش قسط');
+      band.classList.toggle('is-open', coverageDetailsOpen);
+      band.setAttribute('aria-hidden', String(!coverageDetailsOpen));
+    });
+  }
+
+  if (inputsFold) {
+    inputsFold.addEventListener('toggle', syncInputsFold);
+    syncInputsFold();
+  }
+
+  document.querySelectorAll('a[href="#inputs"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (inputsFold && !inputsFold.open) {
+        inputsFold.open = true;
+        syncInputsFold();
+      }
+    });
+  });
+
+  renderHistorySummary();
+  drawHistoryChart();
   syncCurrencyButtons();
   formatAllInputs();
   render();

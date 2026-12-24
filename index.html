@@ -77,22 +77,25 @@
 
     <section class="inputs" id="inputs" aria-labelledby="inputs-title">
       <div class="container">
-        <div class="section-head">
-          <div class="section-title">
+        <details class="inputs-fold" id="inputs-fold">
+          <summary class="inputs-fold__summary">
             <span class="section-index" aria-hidden="true">۰۱</span>
-            <div>
-              <h2 id="inputs-title">ورودی‌های سرمایه‌گذاری</h2>
-              <p class="section-desc">مبلغ سرمایه و قسط سه‌ماههٔ خود را وارد کنید؛ واحد پول هر کدام را می‌توانید جداگانه انتخاب کنید. نتایج بلافاصله به‌روز می‌شوند.</p>
-            </div>
-          </div>
-        </div>
+            <h2 id="inputs-title" class="inputs-fold__title">ورودی‌های سرمایه‌گذاری</h2>
+            <span class="inputs-fold__hint">
+              <span class="inputs-fold__hint-closed">برای مشاهده و ویرایش باز کنید</span>
+              <span class="inputs-fold__hint-open">برای بستن کلیک کنید</span>
+            </span>
+            <span class="inputs-fold__toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="inputs-fold__body">
+            <p class="section-desc">مبلغ سرمایه و قسط سه‌ماههٔ خود را وارد کنید؛ واحد پول هر کدام را می‌توانید جداگانه انتخاب کنید. نتایج بلافاصله به‌روز می‌شوند.</p>
 
-        <form class="form" id="investment-form" novalidate>
+            <form class="form" id="investment-form" novalidate>
           <div class="form__grid">
             <div class="field">
               <label class="field__label" for="principal"><span class="field__tag" aria-hidden="true">۰۱</span> مبلغ سرمایه‌گذاری</label>
               <div class="money-box">
-                <input id="principal" name="principal" type="text" inputmode="decimal" autocomplete="off" value="10000" aria-describedby="principal-msg">
+                <input id="principal" name="principal" type="text" inputmode="decimal" autocomplete="off" value="200000" aria-describedby="principal-msg">
                 <div class="currency-toggle" role="group" aria-label="واحد پول مبلغ سرمایه‌گذاری">
                   <button type="button" class="currency-btn is-active" data-field="principal" data-currency="usd" aria-pressed="true">دلار</button>
                   <button type="button" class="currency-btn" data-field="principal" data-currency="toman" aria-pressed="false">تومان</button>
@@ -104,7 +107,7 @@
             <div class="field">
               <label class="field__label" for="installment"><span class="field__tag" aria-hidden="true">۰۲</span> مبلغ اقساط هر ۳ ماه</label>
               <div class="money-box">
-                <input id="installment" name="installment" type="text" inputmode="decimal" autocomplete="off" value="1000" aria-describedby="installment-msg">
+                <input id="installment" name="installment" type="text" inputmode="decimal" autocomplete="off" value="48275" aria-describedby="installment-msg">
                 <div class="currency-toggle" role="group" aria-label="واحد پول مبلغ اقساط">
                   <button type="button" class="currency-btn is-active" data-field="installment" data-currency="usd" aria-pressed="true">دلار</button>
                   <button type="button" class="currency-btn" data-field="installment" data-currency="toman" aria-pressed="false">تومان</button>
@@ -159,6 +162,8 @@
             <p class="form__note">محاسبات فقط در مرورگر شما انجام می‌شود و اطلاعاتی ارسال نمی‌گردد.</p>
           </div>
         </form>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -174,14 +179,18 @@
           </div>
           <div class="summary-chips" aria-label="خلاصهٔ ورودی‌های شما">
             <div class="summary-chip">
-              <span>سرمایهٔ شما</span>
-              <strong id="summary-principal">—</strong>
-            </div>
-            <div class="summary-chip">
               <span>قسط هر ۳ ماه</span>
               <strong id="summary-installment">—</strong>
             </div>
           </div>
+        </div>
+
+        <div class="principal-control">
+          <div class="principal-control__head">
+            <label class="principal-control__label" for="principal-slider">مبلغ سرمایه‌گذاری (دلار)</label>
+            <output class="principal-control__value" id="principal-slider-value" for="principal-slider">۲۰۰٬۰۰۰ دلار</output>
+          </div>
+          <input class="principal-control__range" id="principal-slider" type="range" min="10000" max="1000000" step="1000" value="200000">
         </div>
 
         <div class="board" id="board" role="table" aria-label="مقایسهٔ طرح‌های سرمایه‌گذاری کایسا">
@@ -210,16 +219,22 @@
           <aside class="growth-panel" aria-label="تنظیم نرخ رشد دلار">
             <p class="growth-panel__kicker">پارامتر نمودار</p>
             <h3 class="growth-panel__title">نرخ رشد دلار</h3>
-            <div class="field field--growth">
-              <label class="field__label" for="fx-growth">نرخ رشد ماهانهٔ دلار (مرکب)</label>
-              <div class="small-box small-box--lg">
-                <input id="fx-growth" name="fx-growth" type="text" inputmode="decimal" autocomplete="off" value="3" aria-describedby="fx-growth-msg">
-                <span class="suffix">درصد</span>
+            <div class="principal-control principal-control--rate">
+              <div class="principal-control__head">
+                <label class="principal-control__label" for="fx-growth">نرخ رشد ماهانهٔ دلار (مرکب)</label>
+                <output class="principal-control__value" id="fx-growth-value" for="fx-growth">۳٪</output>
               </div>
-              <p class="field-msg field-msg--sm" id="fx-growth-msg" aria-live="polite"></p>
+              <input class="principal-control__range" id="fx-growth" name="fx-growth" type="range" min="0" max="20" step="0.1" value="3" aria-describedby="fx-growth-msg">
+            </div>
+            <p class="field-msg field-msg--sm growth-panel__msg" id="fx-growth-msg" aria-live="polite"></p>
+            <div class="principal-control principal-control--growth">
+              <div class="principal-control__head">
+                <label class="principal-control__label" for="principal-slider-growth">مبلغ سرمایه‌گذاری (دلار)</label>
+                <output class="principal-control__value" id="principal-slider-value-growth" for="principal-slider-growth">۲۰۰٬۰۰۰ دلار</output>
+              </div>
+              <input class="principal-control__range" id="principal-slider-growth" type="range" min="10000" max="1000000" step="1000" value="200000">
             </div>
             <p class="growth-panel__note">نرخ رشد به‌صورت ماهانه و مرکب روی نرخ دلار اعمال می‌شود و پوشش قسط در پایان هر دورهٔ سه‌ماهه محاسبه می‌گردد.</p>
-            <a class="text-link growth-panel__link" href="#inputs">ویرایش سرمایه و قسط</a>
           </aside>
 
           <div class="chart-card">
@@ -241,6 +256,57 @@
         </div>
       </div>
     </section>
+
+    <section class="history" id="history" aria-labelledby="history-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title">
+            <span class="section-index" aria-hidden="true">۰۴</span>
+            <div>
+              <h2 id="history-title">روند دلار در پنج سال گذشته</h2>
+              <p class="section-desc">نرخ آزاد دلار در ۶۰ ماه منتهی به آذر ۱۴۰۵؛ روند تاریخی نرخ پایان ماه و میانگین رشد مرکب در افق‌های ماهانه تا سالانه.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="history-layout">
+          <div class="chart-card history-chart-card">
+            <div class="chart-head">
+              <div>
+                <h3 class="chart-title">نرخ دلار آزاد در پایان هر ماه</h3>
+              </div>
+              <ul class="chart-legend" aria-label="راهنمای نمودار">
+                <li><span class="legend-mark legend-mark--square" aria-hidden="true"></span>نرخ پایان ماه (تومان)</li>
+              </ul>
+            </div>
+            <div class="chart-canvas history-chart" id="history-chart">
+              <div class="chart-empty">دادهٔ تاریخی در دسترس نیست.</div>
+            </div>
+          </div>
+
+          <aside class="history-panel" aria-label="خلاصهٔ روند دلار">
+            <div class="history-range" role="group" aria-label="بازهٔ خلاصه">
+              <span class="history-range__label">بازهٔ خلاصه</span>
+              <div class="history-range__options">
+                <button type="button" class="history-range__btn is-active" data-history-range="5" aria-pressed="true">۵ ساله</button>
+                <button type="button" class="history-range__btn" data-history-range="2" aria-pressed="false">۲ ساله</button>
+              </div>
+            </div>
+            <p class="history-panel__kicker" id="history-panel-kicker">خلاصهٔ پنج سال</p>
+            <div class="history-highlight">
+              <span class="history-highlight__label" id="history-latest-label">نرخ پایان ماه</span>
+              <strong class="history-highlight__value" id="history-latest-rate">—</strong>
+              <p class="history-highlight__meta"><span id="history-total-label">رشد پنج‌ساله</span> <b id="history-total-growth">—</b><span class="history-highlight__multiple"> — <span id="history-total-multiple"></span> برابر</span></p>
+            </div>
+            <div class="history-growth">
+              <p class="history-growth__title">میانگین رشد مرکب دوره‌ها</p>
+              <dl class="history-growth__grid" id="history-growth-grid"></dl>
+            </div>
+            <p class="history-note" id="history-method-note">مبنا: نرخ پایان ماه دلار آزاد؛ رشد مرکب معادل بر پایهٔ ۵۹ بازهٔ ماهانه از دی ۱۴۰۰ تا آذر ۱۴۰۵.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -253,6 +319,7 @@
     </div>
   </footer>
 
+  <script src="assets/js/usd-history-data.js" defer></script>
   <script src="assets/js/calc.js" defer></script>
   <script src="assets/js/app.js" defer></script>
 </body>

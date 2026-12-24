@@ -1,0 +1,292 @@
+[
+ {
+  "id": "S01",
+  "org": "OICA (International Organization of Motor Vehicle Manufacturers)",
+  "title": "World Motor Vehicle Production by Country/Region and Type – 2024",
+  "date": "2025",
+  "url": "https://oica.net/wp-content/uploads/2025/10/By-country-region-2024.pdf",
+  "accessed": "2026-12-24",
+  "type": "statistics",
+  "note": "Annual production 2020–2024; Iran row."
+ },
+ {
+  "id": "S02",
+  "org": "Trading Economics (source: Iran Vehicle Manufacturers Association)",
+  "title": "Iran Car Production",
+  "date": "2026 (accessed)",
+  "url": "https://tradingeconomics.com/iran/car-production",
+  "accessed": "2026-12-24",
+  "type": "statistics",
+  "note": "2025: 1,323,066 units; 2024: 1,131,906 units. Different series from OICA."
+ },
+ {
+  "id": "S03",
+  "org": "Hamrah Mechanic (همراه مکانیک)",
+  "title": "قیمت روز خودرو – لیست قیمت خودروهای صفر و کارکرده",
+  "date": "2026-12-24",
+  "url": "https://www.hamrah-mechanic.com/carprice/",
+  "accessed": "2026-12-24",
+  "type": "market_data",
+  "note": "Live price list used for Dec 2026 snapshot and kilometre valuation tests."
+ },
+ {
+  "id": "S04",
+  "org": "Internet Archive – Wayback Machine",
+  "title": "Archived snapshots of hamrah-mechanic.com/carprice/ and bama.ir/price (2022–2026)",
+  "date": "2022–2026",
+  "url": "https://web.archive.org/",
+  "accessed": "2026-12-24",
+  "type": "archive",
+  "note": "Exact snapshot URLs and timestamps are recorded per row in monthly_class_prices.csv and monthly_snapshots_used.csv."
+ },
+ {
+  "id": "S05",
+  "org": "Bama (باما)",
+  "title": "قیمت روز خودرو – API و لیست قیمت",
+  "date": "2026-12-24",
+  "url": "https://bama.ir/price",
+  "accessed": "2026-12-24",
+  "type": "market_data",
+  "note": "Current API: https://bama.ir/cad/api/price/hierarchy?pageSize=1000; used for cross-check."
+ },
+ {
+  "id": "S06",
+  "org": "TGJU (شبکه اطلاع‌رسانی طلا و ارز)",
+  "title": "قیمت دلار آزاد – سری تاریخی روزانه",
+  "date": "2026-12-24",
+  "url": "https://www.tgju.org/profile/price_dollar_rl",
+  "accessed": "2026-12-24",
+  "type": "market_data",
+  "note": "Historical API: https://api.tgju.org/v1/market/indicator/summary-table-data/price_dollar_rl?lang=fa&order_dir=asc (4,036 daily observations, 2011–2026; last 2026-12-22)."
+ },
+ {
+  "id": "S07",
+  "org": "World Bank",
+  "title": "Consumer price index (2010 = 100) – Iran, Islamic Rep.",
+  "date": "2026-12-16 (last updated)",
+  "url": "https://api.worldbank.org/v2/country/IRN/indicator/FP.CPI.TOTL?format=json&date=2020:2025",
+  "accessed": "2026-12-24",
+  "type": "statistics",
+  "note": "Annual CPI 2020–2025."
+ },
+ {
+  "id": "S08",
+  "org": "باما (بازنشر از دنیای اقتصاد، به نقل از مرکز آمار ایران و وزارت صمت)",
+  "title": "تورم خودرو به ۱۴۹ درصد رسید",
+  "date": "2026-11-11",
+  "url": "https://bama.ir/news/32246",
+  "accessed": "2026-12-24",
+  "type": "news",
+  "note": "Point-to-point car inflation ~149% in Mehr 1405; general 85.5%; 7-month passenger production 351,209 vs 556,411."
+ },
+ {
+  "id": "S09",
+  "org": "باما",
+  "title": "صعود قیمت‌ها در سایه جنگ؛ از کوییک ۹۵۰ میلیونی تا دنا ۲ میلیاردی",
+  "date": "2026-04-13",
+  "url": "https://bama.ir/news/28716",
+  "accessed": "2026-12-24",
+  "type": "news",
+  "note": "Price levels in Farvardin 1405."
+ },
+ {
+  "id": "S10",
+  "org": "باما",
+  "title": "بازار خودرو پس از جنگ چه خواهد شد؟",
+  "date": "2026-04-08",
+  "url": "https://bama.ir/news/28711",
+  "accessed": "2026-12-24",
+  "type": "analysis",
+  "note": "Analytical piece; claims about logistics costs, speculation and supply chain must be read as commentary."
+ },
+ {
+  "id": "S11",
+  "org": "باما",
+  "title": "بررسی وضعیت واردات خودرو و جریمه دیرکرد تحویل خودروها",
+  "date": "2026-04-21",
+  "url": "https://bama.ir/news/28735",
+  "accessed": "2026-12-24",
+  "type": "interview",
+  "note": "~63k vehicles cleared in 1404; ~90k needed for market balance; historical 100–110k import years described as more competitive."
+ },
+ {
+  "id": "S12",
+  "org": "باما",
+  "title": "اختلال در روند واردات خودرو و قطعات منفصله",
+  "date": "2026-05-02",
+  "url": "https://bama.ir/news/28749",
+  "accessed": "2026-12-24",
+  "type": "news",
+  "note": "Tariff uncertainty and registration disruption in 1405; own/third-party FX deposits."
+ },
+ {
+  "id": "S13",
+  "org": "باما",
+  "title": "آخرین تصمیمات در مورد واردات خودرو در سال ۱۴۰۵",
+  "date": "2026-05-17",
+  "url": "https://bama.ir/news/28788",
+  "accessed": "2026-12-24",
+  "type": "interview",
+  "note": "Tariff reduction for economic cars to 20%; used-car imports on agenda."
+ },
+ {
+  "id": "S14",
+  "org": "باما (به نقل از ایسنا/گمرک)",
+  "title": "واردات خودرو ۱۶ درصد افزایش یافت",
+  "date": "2025-10-13",
+  "url": "https://bama.ir/news/25761",
+  "accessed": "2026-12-24",
+  "type": "news",
+  "note": "H1 1404: 25,793 vehicles ($557m) vs 22,253 ($438m) in H1 1403."
+ },
+ {
+  "id": "S15",
+  "org": "باما",
+  "title": "آمار تولید ۸ ماهه خودروسازان منتشر شد",
+  "date": "2025-12-07",
+  "url": "https://bama.ir/news/26227",
+  "accessed": "2026-12-24",
+  "type": "news",
+  "note": "8-month 1404 production 528,053 vs 564,039 (-6.4%); Iran Khodro +15.5%, Saipa -34.6%, Pars Khodro -41.5%."
+ },
+ {
+  "id": "S16",
+  "org": "باما",
+  "title": "بروز مشکلات جدی در روند واردات خودرو",
+  "date": "2026-01-06",
+  "url": "https://bama.ir/news/27004",
+  "accessed": "2026-12-24",
+  "type": "news",
+  "note": "Bank/tariff dispute affecting imports in Dey 1404."
+ },
+ {
+  "id": "S17",
+  "org": "باما",
+  "title": "حذف ارز دولتی برای مونتاژ و واردات خودرو",
+  "date": "2026-01-04",
+  "url": "https://bama.ir/news/26940",
+  "accessed": "2026-12-24",
+  "type": "analysis",
+  "note": "Analytical piece on removing subsidized FX."
+ },
+ {
+  "id": "S18",
+  "org": "باما",
+  "title": "کاهش چشمگیر تولید خودروهای مونتاژی؛ آیا چینی‌ها از بازار خداحافظی می‌کنند؟",
+  "date": "2026-01-14",
+  "url": "https://bama.ir/news/27154",
+  "accessed": "2026-12-24",
+  "type": "analysis",
+  "note": "Analytical piece on 1404 montage production decline."
+ },
+ {
+  "id": "S19",
+  "org": "Iran International",
+  "title": "Iran's lucrative car market remains a political priority even amid war",
+  "date": "2026-12-06",
+  "url": "https://www.iranintl.com/en/202612053903",
+  "accessed": "2026-12-24",
+  "type": "news",
+  "note": "Tariffs 20–165% plus 10% VAT; planned minimum 100% duty reported (quoting Tasnim); 2022 import reopening; Competition Council monopoly description."
+ },
+ {
+  "id": "S20",
+  "org": "Iran International",
+  "title": "Iranian MP acknowledges years of unfair car prices but criticizes import policies",
+  "date": "2026-12-23",
+  "url": "https://www.iranintl.com/en/202612232239",
+  "accessed": "2026-12-24",
+  "type": "news",
+  "note": "32% decline in vehicle production over eight months; FX allocation/import licensing debate."
+ },
+ {
+  "id": "S21",
+  "org": "Iran International",
+  "title": "One budget car in Iran now costs what nearly 100 did a decade ago",
+  "date": "2026-12-13",
+  "url": "https://www.iranintl.com/en/202612134803",
+  "accessed": "2026-12-24",
+  "type": "news",
+  "note": "Saina S 20.5bn rials ($7,040); USD >2.9m rials; ~1,000 used-car imports registered by Feb 2026."
+ },
+ {
+  "id": "S22",
+  "org": "Automotive Manufacturing Solutions",
+  "title": "Iran: Strait of Hormuz crisis jolts auto factories worldwide",
+  "date": "2026-03-01",
+  "url": "https://www.automotivemanufacturingsolutions.com/analysis/iran-conflict-sends-shockwaves-through-auto-production-and-supply-chains/2616710",
+  "accessed": "2026-12-24",
+  "type": "analysis",
+  "note": "Feb 28 2026 strikes; Hormuz traffic down ~70%; global auto supply chain exposure."
+ },
+ {
+  "id": "S23",
+  "org": "U.S. Department of the Treasury",
+  "title": "Operation Economic Outcast Targets Iran’s Remaining Industrial Lifelines",
+  "date": "2026-10-01",
+  "url": "https://home.treasury.gov/news/press-releases/sb0643",
+  "accessed": "2026-12-24",
+  "type": "official",
+  "note": "Sanctions on IKCO, SAIPA, subsidiaries and foreign suppliers; maritime blockade; claims auto sector loses over $1bn annually."
+ },
+ {
+  "id": "S24",
+  "org": "CNBC",
+  "title": "Treasury sanctions operation targets Iran's auto, rail industries in latest economic attack",
+  "date": "2026-10-01",
+  "url": "https://www.cnbc.com/2026/10/01/treasury-sanctions-iran-auto-rail.html",
+  "accessed": "2026-12-24",
+  "type": "news",
+  "note": "News summary of Treasury action."
+ },
+ {
+  "id": "S25",
+  "org": "The New York Times",
+  "title": "How the U.S. Blockade Has Crushed Iran’s Oil Exports",
+  "date": "2026-12-23",
+  "url": "https://www.nytimes.com/2026/12/23/business/iran-oil-exports-blockade.html",
+  "accessed": "2026-12-24",
+  "type": "news",
+  "note": "Oil revenue from ~$4bn/month before war to at most $300m/month; Kpler estimate."
+ },
+ {
+  "id": "S26",
+  "org": "Euronews",
+  "title": "US warns hostilities with Iran may 'escalate rapidly' as Iranian attacks and Hormuz clashes intensify",
+  "date": "2026-12-23",
+  "url": "https://www.euronews.com/2026/12/23/us-warns-hostilities-with-iran-may-escalate-rapidly-as-iranian-attacks-and-hormuz-clashes-",
+  "accessed": "2026-12-24",
+  "type": "news",
+  "note": "Latest escalation reporting."
+ },
+ {
+  "id": "S27",
+  "org": "Iran International",
+  "title": "Iran dismisses US assertions of sanctions and naval blockade effectiveness",
+  "date": "2026-12-07",
+  "url": "https://www.iranintl.com/en/202612074530",
+  "accessed": "2026-12-24",
+  "type": "news",
+  "note": "Iranian Foreign Ministry response."
+ },
+ {
+  "id": "S28",
+  "org": "Financial Tribune",
+  "title": "Iran Auto Industry Eyes a Post-Sanctions Revival",
+  "date": "2026-06-17",
+  "url": "https://financialtribune.com/node/119740",
+  "accessed": "2026-12-24",
+  "type": "analysis",
+  "note": "History of sanctions impact and possible recovery under a temporary MoU/final agreement."
+ },
+ {
+  "id": "S29",
+  "org": "Hamrah Mechanic (همراه مکانیک)",
+  "title": "قیمت روز خودرو – روش قیمت‌گذاری (معاملات واقعی، کارکرد و وضعیت بدنه)",
+  "date": "2026-12-24",
+  "url": "https://www.hamrah-mechanic.com/carprice/",
+  "accessed": "2026-12-24",
+  "type": "methodology",
+  "note": "Page states valuation is based on real transactions, comparable listings, mileage and body condition."
+ }
+]

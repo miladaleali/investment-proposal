@@ -1,0 +1,347 @@
+{
+ "generated_at": "2026-12-24",
+ "period": "2022-01..2026-12",
+ "months": 60,
+ "classes": {
+  "economic": {
+   "class_fa": "اقتصادی/شهری",
+   "start_2022_01_million_toman": 193.5,
+   "end_2026_12_million_toman": 1960.0,
+   "total_return_pct": 913.0,
+   "cagr_pct": 58.9,
+   "geomean_monthly_pct": 4.0,
+   "median_monthly_pct": 2.11,
+   "mean_monthly_pct": 4.27,
+   "stdev_monthly_pct": 7.53,
+   "min_monthly_pct": -11.88,
+   "max_monthly_pct": 27.12,
+   "year_avg_million_toman": {
+    "2022": 209.5,
+    "2023": 340.2,
+    "2024": 413.0,
+    "2025": 569.8,
+    "2026": 1277.2
+   },
+   "yoy_2026_12_pct": 142.0,
+   "yoy_2025_12_pct": 78.0,
+   "usd_start_2022_01": 6930,
+   "usd_end_2026_12": 6756,
+   "observed_months": 52,
+   "estimated_months": 8,
+   "usd_return_pct": -2.5
+  },
+  "domestic_mid": {
+   "class_fa": "سدان و هاچ‌بک میان‌رده داخلی",
+   "start_2022_01_million_toman": 345.4,
+   "end_2026_12_million_toman": 3275.0,
+   "total_return_pct": 848.0,
+   "cagr_pct": 56.8,
+   "geomean_monthly_pct": 3.89,
+   "median_monthly_pct": 2.61,
+   "mean_monthly_pct": 4.18,
+   "stdev_monthly_pct": 7.89,
+   "min_monthly_pct": -15.31,
+   "max_monthly_pct": 23.53,
+   "year_avg_million_toman": {
+    "2022": 383.8,
+    "2023": 598.2,
+    "2024": 758.4,
+    "2025": 1000.8,
+    "2026": 2224.1
+   },
+   "yoy_2026_12_pct": 142.6,
+   "yoy_2025_12_pct": 63.6,
+   "usd_start_2022_01": 12373,
+   "usd_end_2026_12": 11289,
+   "observed_months": 52,
+   "estimated_months": 8,
+   "usd_return_pct": -8.8
+  },
+  "montage_suv": {
+   "class_fa": "چینی/مونتاژی و کراس‌اور",
+   "start_2022_01_million_toman": 684.6,
+   "end_2026_12_million_toman": 7975.0,
+   "total_return_pct": 1065.0,
+   "cagr_pct": 63.4,
+   "geomean_monthly_pct": 4.25,
+   "median_monthly_pct": 1.9,
+   "mean_monthly_pct": 4.48,
+   "stdev_monthly_pct": 6.99,
+   "min_monthly_pct": -12.23,
+   "max_monthly_pct": 20.62,
+   "year_avg_million_toman": {
+    "2022": 781.8,
+    "2023": 1390.2,
+    "2024": 1655.7,
+    "2025": 2203.1,
+    "2026": 5265.2
+   },
+   "yoy_2026_12_pct": 170.3,
+   "yoy_2025_12_pct": 74.6,
+   "usd_start_2022_01": 24520,
+   "usd_end_2026_12": 27489,
+   "observed_months": 52,
+   "estimated_months": 8,
+   "usd_return_pct": 12.1
+  },
+  "imported": {
+   "class_fa": "وارداتی/برند خارجی",
+   "start_2022_01_million_toman": 1991.9,
+   "end_2026_12_million_toman": 12500.0,
+   "total_return_pct": 527.5,
+   "cagr_pct": 44.4,
+   "geomean_monthly_pct": 3.16,
+   "median_monthly_pct": 2.11,
+   "mean_monthly_pct": 3.45,
+   "stdev_monthly_pct": 7.91,
+   "min_monthly_pct": -8.75,
+   "max_monthly_pct": 35.59,
+   "year_avg_million_toman": {
+    "2022": 2307.3,
+    "2023": 4072.8,
+    "2024": 3701.9,
+    "2025": 3463.9,
+    "2026": 7658.1
+   },
+   "yoy_2026_12_pct": 184.1,
+   "yoy_2025_12_pct": 36.4,
+   "usd_start_2022_01": 71347,
+   "usd_end_2026_12": 43087,
+   "observed_months": 43,
+   "estimated_months": 17,
+   "usd_return_pct": -39.6
+  },
+  "luxury": {
+   "class_fa": "لوکس",
+   "start_2022_01_million_toman": 6700.0,
+   "end_2026_12_million_toman": 24150.0,
+   "total_return_pct": 260.4,
+   "cagr_pct": 29.2,
+   "geomean_monthly_pct": 2.2,
+   "median_monthly_pct": 0.0,
+   "mean_monthly_pct": 3.1,
+   "stdev_monthly_pct": 13.76,
+   "min_monthly_pct": -31.4,
+   "max_monthly_pct": 52.63,
+   "year_avg_million_toman": {
+    "2022": 7360.6,
+    "2023": 11083.3,
+    "2024": 15030.0,
+    "2025": 6208.2,
+    "2026": 13607.4
+   },
+   "yoy_2026_12_pct": 230.8,
+   "yoy_2025_12_pct": -42.7,
+   "usd_start_2022_01": 239980,
+   "usd_end_2026_12": 83244,
+   "observed_months": 39,
+   "estimated_months": 21,
+   "usd_return_pct": -65.3
+  }
+ },
+ "usd": {
+  "avg_2022_01_rial": 279190,
+  "avg_2026_12_rial": 2901121,
+  "change_pct": 939.1
+ },
+ "cpi_worldbank": {
+  "2021": 1031.6575,
+  "2022": 1480.3095,
+  "2023": 2140.2194,
+  "2024": 2834.8463,
+  "2025": 4030.3357,
+  "factor_2025_over_2022": 2.723
+ },
+ "depreciation": {
+  "n_models": 25,
+  "median_pct": 0.5,
+  "mean_pct": 0.8,
+  "median_abs_loss_million_toman": 30.0
+ },
+ "overlap_source_ratios": {
+  "montage_suv": [
+   [
+    "202202",
+    0.92
+   ],
+   [
+    "202204",
+    0.926
+   ],
+   [
+    "202405",
+    0.991
+   ],
+   [
+    "202407",
+    1.018
+   ],
+   [
+    "202410",
+    1.045
+   ],
+   [
+    "202412",
+    1.049
+   ],
+   [
+    "202502",
+    1.051
+   ]
+  ],
+  "domestic_mid": [
+   [
+    "202202",
+    1.013
+   ],
+   [
+    "202204",
+    1.006
+   ],
+   [
+    "202405",
+    1.03
+   ],
+   [
+    "202407",
+    0.965
+   ],
+   [
+    "202410",
+    0.993
+   ],
+   [
+    "202412",
+    1.006
+   ],
+   [
+    "202502",
+    1.006
+   ]
+  ],
+  "luxury": [
+   [
+    "202202",
+    0.881
+   ],
+   [
+    "202204",
+    0.866
+   ]
+  ],
+  "imported": [
+   [
+    "202202",
+    0.936
+   ],
+   [
+    "202204",
+    0.961
+   ],
+   [
+    "202405",
+    0.833
+   ],
+   [
+    "202407",
+    0.865
+   ],
+   [
+    "202410",
+    0.879
+   ],
+   [
+    "202412",
+    0.93
+   ],
+   [
+    "202502",
+    0.943
+   ]
+  ],
+  "economic": [
+   [
+    "202202",
+    0.977
+   ],
+   [
+    "202204",
+    0.99
+   ],
+   [
+    "202405",
+    1.024
+   ],
+   [
+    "202407",
+    0.976
+   ],
+   [
+    "202410",
+    1.0
+   ],
+   [
+    "202412",
+    1.011
+   ],
+   [
+    "202502",
+    0.995
+   ]
+  ]
+ },
+ "correlations": {
+  "full_2022_2026": {
+   "economic": {
+    "economic": 1.0,
+    "domestic_mid": 0.82,
+    "montage_suv": 0.77,
+    "imported": 0.61
+   },
+   "domestic_mid": {
+    "economic": 0.82,
+    "domestic_mid": 1.0,
+    "montage_suv": 0.74,
+    "imported": 0.36
+   },
+   "montage_suv": {
+    "economic": 0.77,
+    "domestic_mid": 0.74,
+    "montage_suv": 1.0,
+    "imported": 0.67
+   },
+   "imported": {
+    "economic": 0.61,
+    "domestic_mid": 0.36,
+    "montage_suv": 0.67,
+    "imported": 1.0
+   }
+  },
+  "recent_2025_2026": {
+   "economic": {
+    "economic": 1.0,
+    "domestic_mid": 0.58,
+    "montage_suv": 0.89,
+    "imported": 0.84
+   },
+   "domestic_mid": {
+    "economic": 0.58,
+    "domestic_mid": 1.0,
+    "montage_suv": 0.65,
+    "imported": 0.32
+   },
+   "montage_suv": {
+    "economic": 0.89,
+    "domestic_mid": 0.65,
+    "montage_suv": 1.0,
+    "imported": 0.8
+   },
+   "imported": {
+    "economic": 0.84,
+    "domestic_mid": 0.32,
+    "montage_suv": 0.8,
+    "imported": 1.0
+   }
+  }
+ }
+}

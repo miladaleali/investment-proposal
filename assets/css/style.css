@@ -304,6 +304,12 @@ img {
   display: flex;
   align-items: stretch;
   min-height: var(--nav-h);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.site-nav__inner::-webkit-scrollbar {
+  display: none;
 }
 
 .site-nav__link {
@@ -2319,6 +2325,20 @@ img {
   background: var(--black);
 }
 
+.report-sources li {
+  overflow-wrap: anywhere;
+}
+
+.report-sources a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.report-sources a:hover {
+  text-decoration-thickness: 2px;
+}
+
 .report-defs {
   border: 1px solid var(--line);
 }
@@ -2838,6 +2858,68 @@ img {
   height: 10px;
   background: transparent;
   border-inline-start: 1px solid rgba(0, 0, 0, 0.6);
+}
+
+.legend-mark--range {
+  width: 16px;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.26);
+}
+
+.equation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.equation__item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 14px 12px;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+}
+
+.equation__item--result {
+  border-color: var(--black);
+  background: var(--black);
+  color: var(--paper);
+}
+
+.equation__label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.equation__value {
+  font-size: clamp(1.2rem, 2vw, 1.7rem);
+  font-weight: 800;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.equation__meta {
+  font-size: 0.66rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.equation__item--result .equation__label,
+.equation__item--result .equation__meta {
+  color: var(--muted-inverse);
+}
+
+.equation__op {
+  align-self: center;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--muted);
 }
 
 .series-chip {
@@ -4191,6 +4273,14 @@ img {
 
   .report-section .section-head {
     gap: 12px;
+  }
+
+  .equation {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .equation__op {
+    justify-self: center;
   }
 }
 

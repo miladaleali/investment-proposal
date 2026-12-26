@@ -22,9 +22,15 @@ test('embedded silver monthly data mirrors the source CSV', () => {
       month: columns[indexOf('jalali_month')],
       iranAvg: numberOrNull(columns[indexOf('iran_avg_toman_per_gram')]),
       iranEnd: numberOrNull(columns[indexOf('iran_end_toman_per_gram')]),
+      iranHigh: numberOrNull(columns[indexOf('iran_high_toman_per_gram')]),
+      iranLow: numberOrNull(columns[indexOf('iran_low_toman_per_gram')]),
       globalAvgOz: numberOrNull(columns[indexOf('global_avg_usd_per_ounce')]),
       globalEndOz: numberOrNull(columns[indexOf('global_end_usd_per_ounce')]),
       globalAvgGram: numberOrNull(columns[indexOf('global_avg_usd_per_gram')]),
+      globalHighGram: numberOrNull(columns[indexOf('global_high_usd_per_gram')]),
+      globalLowGram: numberOrNull(columns[indexOf('global_low_usd_per_gram')]),
+      globalHighOz: numberOrNull(columns[indexOf('global_high_usd_per_ounce')]),
+      globalLowOz: numberOrNull(columns[indexOf('global_low_usd_per_ounce')]),
     };
   });
 
@@ -34,9 +40,17 @@ test('embedded silver monthly data mirrors the source CSV', () => {
   assert.equal(data.months.at(-1).j, '1405-09');
   assert.deepEqual(data.iranAvg, rows.map((row) => row.iranAvg));
   assert.deepEqual(data.iranEnd, rows.map((row) => row.iranEnd));
+  assert.deepEqual(data.iranHigh, rows.map((row) => row.iranHigh));
+  assert.deepEqual(data.iranLow, rows.map((row) => row.iranLow));
   assert.deepEqual(data.globalAvgOz, rows.map((row) => row.globalAvgOz));
   assert.deepEqual(data.globalEndOz, rows.map((row) => row.globalEndOz));
   assert.deepEqual(data.globalAvgGram, rows.map((row) => row.globalAvgGram));
+  assert.deepEqual(data.globalHighGram, rows.map((row) => row.globalHighGram));
+  assert.deepEqual(data.globalLowGram, rows.map((row) => row.globalLowGram));
+  assert.deepEqual(data.globalHighOz, rows.map((row) => row.globalHighOz));
+  assert.deepEqual(data.globalLowOz, rows.map((row) => row.globalLowOz));
+  assert.equal(Math.max(...data.iranHigh.filter((value) => value !== null)), 780950);
+  assert.equal(Math.max(...data.globalHighOz), 121.67);
 });
 
 test('silver premium and gold/silver ratio cover the monthly window', () => {

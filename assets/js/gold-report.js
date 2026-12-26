@@ -354,7 +354,9 @@
         ? ''
         : `<li><span class="chart-tooltip__plan">نسبت به ماه قبل</span><strong>${change >= 0 ? 'رشد' : 'افت'} ${fmtPct(Math.abs(change))}</strong></li>`;
       return `<li><span class="chart-tooltip__plan"><span class="series-chip" style="background:#000000" aria-hidden="true"></span>میانگین ماه</span><strong>${fmtInt(data.iran[index])} تومان</strong></li>
-        <li><span class="chart-tooltip__plan"><span class="series-chip series-chip--hollow" aria-hidden="true"></span>پایان ماه</span><strong>${fmtInt(data.iranEnd[index])} تومان</strong></li>${changeRow}`;
+        <li><span class="chart-tooltip__plan"><span class="series-chip series-chip--hollow" aria-hidden="true"></span>پایان ماه</span><strong>${fmtInt(data.iranEnd[index])} تومان</strong></li>
+        <li><span class="chart-tooltip__plan">بیشینهٔ داخل‌روز</span><strong>${fmtInt(data.iranHigh[index])} تومان</strong></li>
+        <li><span class="chart-tooltip__plan">کمینهٔ داخل‌روز</span><strong>${fmtInt(data.iranLow[index])} تومان</strong></li>${changeRow}`;
     },
   });
 

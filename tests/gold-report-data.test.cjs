@@ -28,8 +28,14 @@ test('embedded gold report data mirrors source CSVs', () => {
     assert.equal(data.months[index].g, usd[index].gregorian_from.slice(0, 7));
     assert.ok(Math.abs(data.iran[index] - Number(row.iran_avg_toman_per_gram)) <= 0.5);
     assert.ok(Math.abs(data.iranEnd[index] - Number(row.iran_end_toman_per_gram)) <= 0.5);
+    assert.ok(Math.abs(data.iranHigh[index] - Number(row.iran_high_toman_per_gram)) <= 0.5);
+    assert.ok(Math.abs(data.iranLow[index] - Number(row.iran_low_toman_per_gram)) <= 0.5);
     assert.ok(Math.abs(data.globalUsdG[index] - Number(row.global_avg_usd_per_gram_18k)) < 0.006);
     assert.ok(Math.abs(data.globalUsdOz[index] - Number(row.global_avg_usd_per_ounce)) < 0.006);
+    assert.ok(Math.abs(data.globalHighUsdG[index] - Number(row.global_high_usd_per_gram_18k)) < 0.006);
+    assert.ok(Math.abs(data.globalLowUsdG[index] - Number(row.global_low_usd_per_gram_18k)) < 0.006);
+    assert.ok(Math.abs(data.globalHighUsdOz[index] - Number(row.global_high_usd_per_ounce)) < 0.006);
+    assert.ok(Math.abs(data.globalLowUsdOz[index] - Number(row.global_low_usd_per_ounce)) < 0.006);
     assert.ok(Math.abs(data.usd[index] - Number(usd[index].avg_rate_toman)) <= 0.5);
     assert.ok(Math.abs(data.usdEnd[index] - Number(usd[index].end_of_month_rate_toman)) <= 0.5);
 
@@ -48,4 +54,15 @@ test('embedded gold data matches report headline multiples and bubble range', ()
   assert.ok(Math.abs(meanPremium - 0.98) < 0.05);
   assert.ok(Math.abs(Math.min(...data.premium) - -2.83) < 0.01);
   assert.ok(Math.abs(Math.max(...data.premium) - 4.74) < 0.01);
+});
+
+test('embedded gold intraday highs and lows match the updated source CSV', () => {
+  assert.equal(Math.max(...data.iranHigh), 27310800);
+  assert.equal(Math.min(...data.iranLow), 1151800);
+  assert.equal(Math.max(...data.globalHighUsdOz), 5595.46);
+  assert.equal(Math.min(...data.globalLowUsdOz), 1614.35);
+
+  const recordIndex = data.months.findIndex((item) => item.j === '1404-11');
+  assert.equal(data.iranHigh[recordIndex], 22393700);
+  assert.equal(data.globalHighUsdOz[recordIndex], 5595.46);
 });

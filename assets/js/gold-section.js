@@ -85,7 +85,7 @@
     return `<div class="scenario-chart">
       <div class="scenario-chart__now-row" aria-hidden="true">
         <div class="scenario-chart__now-track" dir="ltr">
-          <span class="scenario-chart__now-label" style="left:${nowPct}%">قیمت فعلی: ${faInt.format(CURRENT_USD_OZ)} دلار</span>
+          <span class="scenario-chart__now-label" style="left: clamp(60px, ${nowPct}%, calc(100% - 60px))">قیمت فعلی: ${faInt.format(CURRENT_USD_OZ)} دلار</span>
         </div>
       </div>
       <ol class="scenario-chart__rows" aria-label="بازه‌های تخمینی قیمت طلا در سناریوهای WGC برای ۲۰۲۷">${rows}</ol>

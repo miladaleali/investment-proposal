@@ -42,6 +42,8 @@
       }
       return `<li><span class="chart-tooltip__plan"><span class="series-chip" style="background:#000000" aria-hidden="true"></span>میانگین ماه</span><strong>${fmtInt(data.iranAvg[index])} تومان/گرم</strong></li>
         <li><span class="chart-tooltip__plan"><span class="series-chip series-chip--hollow" aria-hidden="true"></span>پایان ماه</span><strong>${fmtInt(data.iranEnd[index])} تومان/گرم</strong></li>
+        <li><span class="chart-tooltip__plan">بیشینهٔ داخل‌روز</span><strong>${fmtInt(data.iranHigh[index])} تومان/گرم</strong></li>
+        <li><span class="chart-tooltip__plan">کمینهٔ داخل‌روز</span><strong>${fmtInt(data.iranLow[index])} تومان/گرم</strong></li>
         <li><span class="chart-tooltip__plan">پریمیوم داخلی</span><strong>${fmtPct(data.premium[index])}</strong></li>`;
     },
   });
@@ -57,6 +59,8 @@
     tooltipTitle: (index) => `${data.months[index].fa} — دلار/اونس`,
     tooltipRows: (index) => `<li><span class="chart-tooltip__plan"><span class="series-chip" style="background:#4f6678" aria-hidden="true"></span>میانگین ماه</span><strong>${fmtTwo(data.globalAvgOz[index])} دلار/اونس</strong></li>
       <li><span class="chart-tooltip__plan"><span class="series-chip series-chip--hollow" aria-hidden="true"></span>پایان ماه</span><strong>${fmtTwo(data.globalEndOz[index])} دلار/اونس</strong></li>
+      <li><span class="chart-tooltip__plan">بیشینهٔ داخل‌روز</span><strong>${fmtTwo(data.globalHighOz[index])} دلار/اونس</strong></li>
+      <li><span class="chart-tooltip__plan">کمینهٔ داخل‌روز</span><strong>${fmtTwo(data.globalLowOz[index])} دلار/اونس</strong></li>
       <li><span class="chart-tooltip__plan">معادل هر گرم</span><strong>${fmtTwo(data.globalAvgGram[index])} دلار/گرم</strong></li>`,
   });
 

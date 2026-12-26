@@ -382,7 +382,7 @@
     tooltipRows: (index) => indexSeries.map((item) => `
       <li>
         <span class="chart-tooltip__plan"><span class="series-chip" style="background:${item.color}" aria-hidden="true"></span>${item.name}</span>
-        <strong>${fmtMult(item.values[index] / 100)}</strong>
+        <strong dir="ltr">${fmtMult(item.values[index] / 100)}</strong>
       </li>`).join(''),
   });
 
@@ -397,7 +397,7 @@
     tooltipRows: (index) => {
       const premium = data.premium[index];
       const direction = premium >= 0 ? 'حباب' : 'تخفیف';
-      return `<li><span class="chart-tooltip__plan"><span class="series-chip" style="background:#a23b2a" aria-hidden="true"></span>${direction}</span><strong>${fmtSignedPct(premium)}</strong></li>
+      return `<li><span class="chart-tooltip__plan"><span class="series-chip" style="background:#a23b2a" aria-hidden="true"></span>${direction}</span><strong dir="ltr">${fmtSignedPct(premium)}</strong></li>
         <li><span class="chart-tooltip__plan">طلای ۱۸ عیار ایران</span><strong>${fmtInt(data.iran[index])} تومان</strong></li>
         <li><span class="chart-tooltip__plan">برابری وارداتی</span><strong>${fmtInt(data.parity[index])} تومان</strong></li>`;
     },

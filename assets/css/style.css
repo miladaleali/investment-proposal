@@ -3482,6 +3482,77 @@ img {
   text-underline-offset: 3px;
 }
 
+.formula-box {
+  display: grid;
+  gap: 14px;
+  padding: clamp(14px, 1.6vw, 20px);
+  border: 1px solid var(--black);
+  background: var(--paper-2);
+  direction: rtl;
+}
+
+.formula-box__item {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.formula-box__item + .formula-box__item {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.report-section .formula-box__label {
+  max-width: none;
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.7;
+  color: var(--black);
+}
+
+.report-section .formula-box__eq {
+  max-width: none;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  direction: ltr;
+  text-align: left;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.9;
+  color: var(--black);
+  overflow-wrap: anywhere;
+  unicode-bidi: isolate;
+}
+
+.formula-box__defs {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.78rem;
+  line-height: 1.85;
+  color: var(--muted);
+}
+
+.formula-box__defs code {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--black);
+  white-space: nowrap;
+}
+
+.viz-card > .formula-box {
+  margin-top: 14px;
+}
+
 @media (max-width: 560px) {
   .forecast-row {
     grid-template-columns: minmax(0, 1fr) auto;

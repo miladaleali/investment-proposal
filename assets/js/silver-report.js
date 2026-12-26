@@ -22,6 +22,7 @@
   };
   const fmtPct = (value) => `${fmtSigned(value, 1)}٪`;
   const fmtTickPct = (value) => `${fmtSigned(value, 0)}٪`;
+  const ltr = (value) => `<span dir="ltr">${value}</span>`;
 
   const yearTickIndexes = [0, 12, 24, 36, 48];
   const yearTickLabel = (index) => faDigits(data.months[index].j.slice(0, 4));
@@ -44,7 +45,7 @@
         <li><span class="chart-tooltip__plan"><span class="series-chip series-chip--hollow" aria-hidden="true"></span>پایان ماه</span><strong>${fmtInt(data.iranEnd[index])} تومان/گرم</strong></li>
         <li><span class="chart-tooltip__plan">بیشینهٔ داخل‌روز</span><strong>${fmtInt(data.iranHigh[index])} تومان/گرم</strong></li>
         <li><span class="chart-tooltip__plan">کمینهٔ داخل‌روز</span><strong>${fmtInt(data.iranLow[index])} تومان/گرم</strong></li>
-        <li><span class="chart-tooltip__plan">پریمیوم داخلی</span><strong>${fmtPct(data.premium[index])}</strong></li>`;
+        <li><span class="chart-tooltip__plan">پریمیوم داخلی</span><strong>${ltr(fmtPct(data.premium[index]))}</strong></li>`;
     },
   });
 
@@ -78,7 +79,7 @@
       const change = index === 0 ? null : ((avg / usdValues[index - 1]) - 1) * 100;
       const changeRow = change === null
         ? ''
-        : `<li><span class="chart-tooltip__plan">نسبت به ماه قبل</span><strong>${change >= 0 ? 'رشد' : 'افت'} ${fmtPct(Math.abs(change))}</strong></li>`;
+        : `<li><span class="chart-tooltip__plan">نسبت به ماه قبل</span><strong>${change >= 0 ? 'رشد' : 'افت'} ${ltr(fmtPct(Math.abs(change)))}</strong></li>`;
       return `<li><span class="chart-tooltip__plan"><span class="series-chip" style="background:#a57a2a" aria-hidden="true"></span>میانگین ماه</span><strong>${fmtInt(avg)} تومان</strong></li>
         <li><span class="chart-tooltip__plan"><span class="series-chip series-chip--hollow" aria-hidden="true"></span>پایان ماه</span><strong>${fmtInt(usdHistory[index].endRate)} تومان</strong></li>${changeRow}`;
     },
@@ -98,7 +99,7 @@
         return '<li><span class="chart-tooltip__plan">پریمیوم داخلی</span><strong>در دسترس نیست</strong></li>';
       }
       const parity = data.globalAvgGram[index] * usdValues[index];
-      return `<li><span class="chart-tooltip__plan"><span class="series-chip" style="background:#a23b2a" aria-hidden="true"></span>پریمیوم داخلی</span><strong>${fmtPct(data.premium[index])}</strong></li>
+      return `<li><span class="chart-tooltip__plan"><span class="series-chip" style="background:#a23b2a" aria-hidden="true"></span>پریمیوم داخلی</span><strong>${ltr(fmtPct(data.premium[index]))}</strong></li>
         <li><span class="chart-tooltip__plan">قیمت ایران</span><strong>${fmtInt(data.iranAvg[index])} تومان/گرم</strong></li>
         <li><span class="chart-tooltip__plan">برابری وارداتی</span><strong>${fmtInt(Math.round(parity))} تومان/گرم</strong></li>`;
     },

@@ -2840,6 +2840,26 @@ img {
   border-inline-start: 1px solid rgba(0, 0, 0, 0.6);
 }
 
+.legend-mark--range {
+  width: 18px;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.32);
+}
+
+.legend-mark--band {
+  width: 14px;
+  height: 12px;
+  background: rgba(0, 0, 0, 0.09);
+  border: 1px solid var(--line);
+}
+
+.legend-mark--now {
+  width: 0;
+  height: 13px;
+  background: transparent;
+  border-inline-start: 1px dashed rgba(0, 0, 0, 0.55);
+}
+
 .series-chip {
   flex: none;
   display: inline-block;
@@ -2871,6 +2891,218 @@ img {
 .dep-point:focus-visible circle:last-of-type {
   stroke: var(--black);
   stroke-width: 2.2;
+}
+
+/* ---------- Silver report extras ---------- */
+
+.stack-bar {
+  display: flex;
+  height: 26px;
+  margin-block: 2px 14px;
+  border: 1px solid var(--black);
+  background: var(--paper-3);
+  direction: ltr;
+}
+
+.stack-bar__seg {
+  display: block;
+  width: calc(var(--w, 0) * 1%);
+  height: 100%;
+}
+
+.stack-bar__seg--fx {
+  background: var(--black);
+}
+
+.stack-bar__seg--global {
+  background: var(--series-risky20);
+}
+
+.stack-bar__seg--premium {
+  background: var(--series-risky30);
+}
+
+.stack-key {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stack-key li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 0.78rem;
+  line-height: 1.8;
+}
+
+.stack-key li > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stack-key strong {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.forecast-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.forecast-ladder {
+  --band-from: 23.08%;
+  --band-to: 46.15%;
+  display: grid;
+  gap: 12px;
+}
+
+.forecast-row {
+  display: grid;
+  grid-template-columns: minmax(128px, 0.42fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.forecast-row__label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.forecast-row__track {
+  position: relative;
+  height: 18px;
+  direction: ltr;
+  background:
+    linear-gradient(to right, transparent 0 var(--band-from), rgba(0, 0, 0, 0.09) var(--band-from) var(--band-to), transparent var(--band-to)),
+    var(--paper-3);
+}
+
+.forecast-row__range {
+  position: absolute;
+  top: 6px;
+  left: calc(var(--from, 0) * 1%);
+  width: calc(var(--w, 0) * 1%);
+  height: 6px;
+  background: var(--black);
+  opacity: 0.32;
+}
+
+.forecast-row__dot {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--pos, 0) * 1%);
+  width: 11px;
+  height: 11px;
+  transform: translate(-50%, -50%);
+  background: var(--black);
+}
+
+.forecast-row__now {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--pos, 0) * 1%);
+  width: 0;
+  border-left: 1px dashed rgba(0, 0, 0, 0.55);
+}
+
+.forecast-row__value {
+  display: grid;
+  min-width: 76px;
+  direction: rtl;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.forecast-row__value strong {
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+
+.forecast-row__value small {
+  font-size: 0.64rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.report-subtitle {
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.8;
+}
+
+.report-section code {
+  direction: ltr;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82em;
+}
+
+.report-sources {
+  counter-reset: report-source;
+}
+
+.report-sources li {
+  counter-increment: report-source;
+  padding-inline-start: 24px;
+}
+
+.report-sources li::before {
+  content: counter(report-source, persian);
+  top: 0.34em;
+  width: 20px;
+  height: auto;
+  background: transparent;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.report-source__url {
+  display: block;
+  direction: ltr;
+  overflow-wrap: anywhere;
+  font-size: 0.7rem;
+  line-height: 1.8;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .forecast-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .forecast-row__label {
+    grid-column: 1 / -1;
+  }
+
+  .forecast-row__value {
+    min-width: 0;
+  }
+
+  .forecast-row__value small {
+    white-space: normal;
+  }
 }
 
 /* ---------- Desktop full-page sections ---------- */

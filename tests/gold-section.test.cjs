@@ -16,6 +16,13 @@ test('gold headline multiples match the embedded monthly series', () => {
 test('WGC 2027 scenario ranges map to report estimates and toman equivalents', () => {
   const rows = Object.fromEntries(gold.scenarioRows().map((row) => [row.id, row]));
 
+  assert.match(rows.bull.change, /dir="ltr">\+۱۰٪<\/span>/);
+  assert.match(rows.bull.change, /dir="ltr">\+۲۰٪<\/span>/);
+  assert.doesNotMatch(rows.bull.change, /\+۲۰٪\+/);
+  assert.match(rows.base.change, /dir="ltr">±۵٪<\/span>/);
+  assert.match(rows.down.change, /dir="ltr">−۱۰٪<\/span>/);
+  assert.match(rows.down.change, /dir="ltr">−۱۵٪<\/span>/);
+
   assert.deepEqual(rows.bull.usd, [4049, 4417]);
   assert.deepEqual(rows.base.usd, [3500, 3870]);
   assert.deepEqual(rows.down.usd, [3129, 3314]);

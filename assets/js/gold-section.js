@@ -23,9 +23,9 @@
   const SCALE = { min: 2800, max: 5200, ticks: [3000, 3500, 4000, 4500, 5000] };
 
   const SCENARIOS = [
-    { id: 'bull', label: 'صعودی', change: '+۱۰٪ تا +۲۰٪+', usd: [4049, 4417], tone: 'up' },
-    { id: 'base', label: 'پایه', change: '±۵٪ حول قیمت فعلی', usd: [3500, 3870], tone: 'base' },
-    { id: 'down', label: 'نزولی', change: '−۱۰٪ تا −۱۵٪', usd: [3129, 3314], tone: 'down' },
+    { id: 'bull', label: 'صعودی', change: '<span class="ltr-num" dir="ltr">+۱۰٪</span> تا <span class="ltr-num" dir="ltr">+۲۰٪</span>', usd: [4049, 4417], tone: 'up' },
+    { id: 'base', label: 'پایه', change: '<span class="ltr-num" dir="ltr">±۵٪</span> حول قیمت فعلی', usd: [3500, 3870], tone: 'base' },
+    { id: 'down', label: 'نزولی', change: '<span class="ltr-num" dir="ltr">−۱۰٪</span> تا <span class="ltr-num" dir="ltr">−۱۵٪</span>', usd: [3129, 3314], tone: 'down' },
     { id: 'banks', label: 'اجماع بانک‌ها', change: 'مرجع: هدف پایان ۲۰۲۷', usd: [4500, 5000], tone: 'ref', reference: true },
   ];
 

@@ -1291,6 +1291,17 @@
     button.addEventListener('click', () => setHistoryRange(Number(button.dataset.historyRange)));
   });
 
+  document.querySelectorAll('.chart-note-toggle').forEach((toggle) => {
+    toggle.addEventListener('click', () => {
+      const band = document.getElementById(toggle.getAttribute('aria-controls') || '');
+      if (!band) return;
+      const nextOpen = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(nextOpen));
+      band.classList.toggle('is-open', nextOpen);
+      band.setAttribute('aria-hidden', String(!nextOpen));
+    });
+  });
+
   principalSliders.forEach(({ input }) => {
     input.addEventListener('input', () => applyPrincipalFromSlider(input));
   });

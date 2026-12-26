@@ -33,6 +33,27 @@
     return niceFraction * magnitude;
   }
 
+  function logTicks(minValue, maxValue, target = 5) {
+    if (!(minValue > 0) || !(maxValue >= minValue)) return [];
+    const candidates = [];
+    const startExp = Math.floor(Math.log10(minValue)) - 1;
+    const endExp = Math.ceil(Math.log10(maxValue)) + 1;
+    for (let exp = startExp; exp <= endExp; exp += 1) {
+      [1, 2, 5].forEach((multiplier) => {
+        const value = Number((multiplier * Math.pow(10, exp)).toPrecision(12));
+        if (value >= minValue && value <= maxValue) candidates.push(value);
+      });
+    }
+    if (candidates.length <= target + 1) return candidates;
+    const picked = [];
+    const last = candidates.length - 1;
+    for (let index = 0; index < target; index += 1) {
+      const candidate = candidates[Math.round((index * last) / Math.max(1, target - 1))];
+      if (!picked.includes(candidate)) picked.push(candidate);
+    }
+    return picked;
+  }
+
   function createLineChart(canvas, config) {
     if (!canvas) return;
 
@@ -53,14 +74,32 @@
       const narrow = width < 560;
       const height = config.height ? config.height({ width, narrow }) : (narrow ? 300 : 380);
       const allValues = series.flatMap((item) => item.values).filter(isFiniteValue);
-      const maxValue = Math.max(...allValues);
-      const minValue = Math.min(0, ...allValues);
+      const logScale = config.scale === 'log' && allValues.length > 0 && allValues.every((value) => value > 0);
       const tickTarget = narrow ? 4 : 5;
-      const step = niceStep((maxValue - minValue) / tickTarget);
-      const yMax = Math.ceil(maxValue / step - 1e-9) * step;
-      const yMin = minValue < 0 ? Math.floor(minValue / step + 1e-9) * step : 0;
-      const tickCount = Math.round((yMax - yMin) / step);
-      const ticks = Array.from({ length: tickCount + 1 }, (_, index) => Number((yMin + index * step).toPrecision(12)));
+      let yMin;
+      let yMax;
+      let ticks;
+      let scaleValue = (value) => value;
+
+      if (logScale) {
+        const dataMin = Math.min(...allValues);
+        const dataMax = Math.max(...allValues);
+        const logMin = Math.log10(dataMin) - 0.05;
+        const logMax = Math.log10(dataMax) + 0.05;
+        yMin = logMin;
+        yMax = logMax;
+        scaleValue = (value) => Math.log10(value);
+        ticks = logTicks(Math.pow(10, logMin), Math.pow(10, logMax), 5);
+      } else {
+        const maxValue = Math.max(...allValues);
+        const minValue = Math.min(0, ...allValues);
+        const step = niceStep((maxValue - minValue) / tickTarget);
+        yMax = Math.ceil(maxValue / step - 1e-9) * step;
+        yMin = minValue < 0 ? Math.floor(minValue / step + 1e-9) * step : 0;
+        const tickCount = Math.round((yMax - yMin) / step);
+        ticks = Array.from({ length: tickCount + 1 }, (_, index) => Number((yMin + index * step).toPrecision(12)));
+      }
+
       const tickLabels = ticks.map(config.yTickFormat);
       const maxTickLength = Math.max(...tickLabels.map((label) => String(label).length));
       const padLeft = Math.min(narrow ? 78 : 96, Math.max(narrow ? 38 : 46, maxTickLength * (narrow ? 6.2 : 7) + 14));
@@ -74,11 +113,11 @@
       const plotWidth = plotRight - plotLeft;
       const plotHeight = plotBottom - plotTop;
       const xOf = (index) => plotLeft + (index / (count - 1)) * plotWidth;
-      const yOf = (value) => plotBottom - ((value - yMin) / (yMax - yMin)) * plotHeight;
+      const yOf = (value) => plotBottom - ((scaleValue(value) - yMin) / (yMax - yMin)) * plotHeight;
 
       const grid = ticks.map((tick, index) => {
         const y = yOf(tick);
-        const line = index === 0
+        const line = !logScale && index === 0
           ? ''
           : `<line x1="${plotLeft}" y1="${y.toFixed(1)}" x2="${plotRight}" y2="${y.toFixed(1)}" stroke="rgba(0,0,0,.11)" stroke-width="1"/>`;
         const label = `<text x="${(plotLeft - 8).toFixed(1)}" y="${(y + 3.8).toFixed(1)}" text-anchor="end" font-size="${narrow ? 10.5 : 11.5}" fill="rgba(0,0,0,.62)">${tickLabels[index]}</text>`;
@@ -105,8 +144,8 @@
         <line x1="${plotLeft}" y1="${plotTop}" x2="${plotLeft}" y2="${plotBottom}" stroke="rgba(0,0,0,.45)" stroke-width="1"/>
         <line x1="${plotLeft}" y1="${plotBottom}" x2="${plotRight}" y2="${plotBottom}" stroke="rgba(0,0,0,.45)" stroke-width="1"/>`;
 
-      const baselineY = yOf(yMin < 0 ? 0 : yMin);
-      const areaMarkup = config.area
+      const baselineY = logScale ? 0 : yOf(yMin < 0 ? 0 : yMin);
+      const areaMarkup = config.area && !logScale
         ? segmentsOf(series[0].values).map((segment) => {
             const points = segment.map(([index, value]) => `${xOf(index).toFixed(1)},${yOf(value).toFixed(1)}`).join(' ');
             const startX = xOf(segment[0][0]).toFixed(1);
@@ -278,5 +317,5 @@
     draw();
   }
 
-  root.KaissaReportCharts = { createLineChart: createLineChart };
+  root.KaissaReportCharts = { createLineChart: createLineChart, logTicks: logTicks };
 })(typeof self !== 'undefined' ? self : globalThis);

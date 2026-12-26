@@ -1,0 +1,18 @@
+﻿metric_code,metric_fa,period,value,unit,source_id,notes
+oica_total_production,تولید کل خودرو (OICA),2020,821060,vehicles,S01,ردیف ایران در PDF OICA 2024؛ همه انواع خودرو
+oica_total_production,تولید کل خودرو (OICA),2021,894298,vehicles,S01,
+oica_total_production,تولید کل خودرو (OICA),2022,1064215,vehicles,S01,
+oica_total_production,تولید کل خودرو (OICA),2023,1089827,vehicles,S01,"رقم بازنگری‌شده در PDF 2024؛ PDF 2023 رقم 1,188,471 را نشان می‌دهد."
+oica_total_production,تولید کل خودرو (OICA),2024,1077839,vehicles,S01,
+ivma_total_production,تولید کل خودرو (IVMA به نقل از Trading Economics),2024,1131906,vehicles,S02,سری متفاوت از OICA؛ برای مقایسه سطحی، نه اتصال سری
+ivma_total_production,تولید کل خودرو (IVMA به نقل از Trading Economics),2025,1323066,vehicles,S02,آخرین سال موجود؛ رشد 16.9% نسبت به 2024 در همین سری
+production_3_automakers_8m,تولید ۸ ماهه ۳ خودروساز بزرگ,1404 (8 ماه),528053,vehicles,S15,"از 564,039 در ۸ ماه ۱۴۰۳، ۶.۴٪ کمتر؛ ایران‌خودرو 377,781 (+15.5%)، سایپا 110,502 (-34.6%)، پارس‌خودرو 39,775 (-41.5%)؛ آبان 72,522 (-4.2% ماهانه)"
+production_3_automakers_8m_prior,تولید ۸ ماهه ۳ خودروساز بزرگ (سال قبل),1403 (8 ماه),564039,vehicles,S15,
+passenger_production_7m,تولید خودرو سواری ۷ ماهه,1405 (7 ماه),351209,vehicles,S08,"در برابر 556,411 در ۷ ماه ۱۴۰۴؛ کاهش ~37٪"
+passenger_production_7m_prior,تولید خودرو سواری ۷ ماهه (سال قبل),1404 (7 ماه),556411,vehicles,S08,
+vehicle_production_8m_yoy,تغییر تولید ۸ ماهه خودرو,1405 (8 ماه),-32,percent,S20,اظهارنظر نماینده مجلس؛ بازه ۸ ماهه
+imports_units_h1,واردات خودرو نیمه اول سال,1404 (6 ماه),25793,vehicles,S14,ارزش 557 میلیون دلار؛ +16٪ تعدادی و +27٪ ارزشی
+imports_units_h1_prior,واردات خودرو نیمه اول سال (سال قبل),1403 (6 ماه),22253,vehicles,S14,ارزش 438 میلیون دلار
+imports_units_full,واردات خودرو سالانه (ترخیص),1404,63000,vehicles,S11,تقریبی؛ مصاحبه باما
+import_benchmark,سطح واردات لازم برای تعادل بازار,سالانه (برآورد),90000,vehicles,S11,برآورد کارشناس؛ سال‌های ۱۰۰–۱۱۰ هزار دستگاهی گذشته رقابتی‌تر توصیف شده
+used_imports_registered,واردات خودروی کارکرده ثبت‌شده,تا بهمن ۱۴۰۴ (Feb 2026),1000,vehicles,S21,حدود ۱٬۰۰۰ دستگاه؛ به نقل از سخنگوی وزارت صمت؛ هیچ ارز بودجه‌ای تخصیص نیافت

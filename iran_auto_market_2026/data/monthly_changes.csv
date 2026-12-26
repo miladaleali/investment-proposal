@@ -1,0 +1,301 @@
+﻿month_gregorian,month_fa,class_code,class_fa,median_price_million_toman,mom_pct,yoy_pct,price_status,mom_based_on_estimate
+2022-01,دی 1400,economic,اقتصادی/شهری,193.5,,,observed_calibrated_bama,no
+2022-02,بهمن 1400,economic,اقتصادی/شهری,194.5,0.53,,observed_hamrah,no
+2022-03,اسفند 1400,economic,اقتصادی/شهری,189.1,-2.77,,observed_calibrated_bama,no
+2022-04,فروردین 1401,economic,اقتصادی/شهری,205.0,8.4,,observed_hamrah,no
+2022-05,اردیبهشت 1401,economic,اقتصادی/شهری,207.0,0.98,,observed_hamrah,no
+2022-06,خرداد 1401,economic,اقتصادی/شهری,205.0,-0.97,,observed_hamrah,no
+2022-07,تیر 1401,economic,اقتصادی/شهری,205.2,0.08,,observed_calibrated_bama,no
+2022-08,مرداد 1401,economic,اقتصادی/شهری,205.0,-0.08,,observed_hamrah,no
+2022-09,شهریور 1401,economic,اقتصادی/شهری,203.0,-0.98,,observed_hamrah,no
+2022-10,مهر 1401,economic,اقتصادی/شهری,207.0,1.97,,observed_hamrah,no
+2022-11,آبان 1401,economic,اقتصادی/شهری,220.0,6.28,,observed_hamrah,no
+2022-12,آذر 1401,economic,اقتصادی/شهری,279.7,27.12,,observed_calibrated_bama,no
+2023-01,دی 1401,economic,اقتصادی/شهری,298.0,6.55,54.02,observed_hamrah,no
+2023-02,بهمن 1401,economic,اقتصادی/شهری,344.5,15.6,77.12,observed_hamrah,no
+2023-03,اسفند 1401,economic,اقتصادی/شهری,315.5,-8.42,66.83,observed_hamrah,no
+2023-04,فروردین 1402,economic,اقتصادی/شهری,390.0,23.61,90.24,observed_hamrah,no
+2023-05,اردیبهشت 1402,economic,اقتصادی/شهری,355.0,-8.97,71.5,observed_hamrah,no
+2023-06,خرداد 1402,economic,اقتصادی/شهری,356.0,0.28,73.66,observed_hamrah,no
+2023-07,تیر 1402,economic,اقتصادی/شهری,325.0,-8.71,58.41,observed_hamrah,no
+2023-08,مرداد 1402,economic,اقتصادی/شهری,340.0,4.62,65.85,observed_hamrah,no
+2023-09,شهریور 1402,economic,اقتصادی/شهری,340.0,0.0,67.49,interpolated_between_observations,yes
+2023-10,مهر 1402,economic,اقتصادی/شهری,340.0,-0.0,64.25,observed_hamrah,yes
+2023-11,آبان 1402,economic,اقتصادی/شهری,338.5,-0.44,53.87,observed_calibrated_bama,no
+2023-12,آذر 1402,economic,اقتصادی/شهری,340.0,0.44,21.57,observed_hamrah,no
+2024-01,دی 1402,economic,اقتصادی/شهری,377.8,11.13,26.79,observed_calibrated_bama,no
+2024-02,بهمن 1402,economic,اقتصادی/شهری,377.3,-0.13,9.53,observed_calibrated_bama,no
+2024-03,اسفند 1402,economic,اقتصادی/شهری,389.1,3.11,23.32,observed_calibrated_bama,no
+2024-04,فروردین 1403,economic,اقتصادی/شهری,427.5,9.88,9.62,observed_hamrah,no
+2024-05,اردیبهشت 1403,economic,اقتصادی/شهری,410.0,-4.09,15.49,observed_hamrah,no
+2024-06,خرداد 1403,economic,اقتصادی/شهری,409.9,-0.03,15.14,observed_calibrated_bama,no
+2024-07,تیر 1403,economic,اقتصادی/شهری,420.0,2.47,29.23,observed_hamrah,no
+2024-08,مرداد 1403,economic,اقتصادی/شهری,411.5,-2.02,21.04,observed_calibrated_bama,no
+2024-09,شهریور 1403,economic,اقتصادی/شهری,413.3,0.42,21.55,observed_calibrated_bama,no
+2024-10,مهر 1403,economic,اقتصادی/شهری,410.0,-0.79,20.59,observed_hamrah,no
+2024-11,آبان 1403,economic,اقتصادی/شهری,455.0,10.98,34.41,observed_hamrah,no
+2024-12,آذر 1403,economic,اقتصادی/شهری,455.0,0.0,33.82,observed_hamrah,no
+2025-01,دی 1403,economic,اقتصادی/شهری,458.7,0.81,21.39,observed_calibrated_bama,no
+2025-02,بهمن 1403,economic,اقتصادی/شهری,477.5,4.1,26.54,observed_hamrah,no
+2025-03,اسفند 1403,economic,اقتصادی/شهری,487.6,2.11,25.31,observed_calibrated_bama,no
+2025-04,فروردین 1404,economic,اقتصادی/شهری,522.5,7.17,22.22,observed_hamrah,no
+2025-05,اردیبهشت 1404,economic,اقتصادی/شهری,523.7,0.24,27.74,interpolated_between_observations,yes
+2025-06,خرداد 1404,economic,اقتصادی/شهری,525.0,0.24,28.09,observed_hamrah,yes
+2025-07,تیر 1404,economic,اقتصادی/شهری,525.0,0.0,25.0,observed_hamrah,no
+2025-08,مرداد 1404,economic,اقتصادی/شهری,540.0,2.86,31.22,observed_hamrah,no
+2025-09,شهریور 1404,economic,اقتصادی/شهری,592.5,9.71,43.35,interpolated_between_observations,yes
+2025-10,مهر 1404,economic,اقتصادی/شهری,650.0,9.71,58.54,observed_hamrah,yes
+2025-11,آبان 1404,economic,اقتصادی/شهری,725.6,11.63,59.47,interpolated_between_observations,yes
+2025-12,آذر 1404,economic,اقتصادی/شهری,810.0,11.63,78.02,observed_hamrah,yes
+2026-01,دی 1404,economic,اقتصادی/شهری,874.9,8.01,90.74,interpolated_between_observations,yes
+2026-02,بهمن 1404,economic,اقتصادی/شهری,945.0,8.01,97.91,observed_hamrah,yes
+2026-03,اسفند 1404,economic,اقتصادی/شهری,1003.2,6.16,105.76,interpolated_between_observations,yes
+2026-04,فروردین 1405,economic,اقتصادی/شهری,1065.0,6.16,103.83,observed_hamrah,yes
+2026-05,اردیبهشت 1405,economic,اقتصادی/شهری,1305.0,22.54,149.17,observed_hamrah,no
+2026-06,خرداد 1405,economic,اقتصادی/شهری,1150.0,-11.88,119.05,observed_hamrah,no
+2026-07,تیر 1405,economic,اقتصادی/شهری,1170.0,1.74,122.86,observed_hamrah,no
+2026-08,مرداد 1405,economic,اقتصادی/شهری,1200.0,2.56,122.22,observed_hamrah,no
+2026-09,شهریور 1405,economic,اقتصادی/شهری,1370.0,14.17,131.24,observed_hamrah,no
+2026-10,مهر 1405,economic,اقتصادی/شهری,1543.7,12.68,137.49,interpolated_between_observations,yes
+2026-11,آبان 1405,economic,اقتصادی/شهری,1739.4,12.68,139.72,interpolated_between_observations,yes
+2026-12,آذر 1405,economic,اقتصادی/شهری,1960.0,12.68,141.98,observed_hamrah,yes
+2022-01,دی 1400,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,345.4,,,observed_calibrated_bama,no
+2022-02,بهمن 1400,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,341.5,-1.14,,observed_hamrah,no
+2022-03,اسفند 1400,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,340.8,-0.2,,observed_calibrated_bama,no
+2022-04,فروردین 1401,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,360.0,5.63,,observed_hamrah,no
+2022-05,اردیبهشت 1401,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,375.0,4.17,,observed_hamrah,no
+2022-06,خرداد 1401,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,380.0,1.33,,observed_hamrah,no
+2022-07,تیر 1401,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,372.3,-2.02,,observed_calibrated_bama,no
+2022-08,مرداد 1401,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,395.5,6.22,,observed_hamrah,no
+2022-09,شهریور 1401,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,382.5,-3.29,,observed_hamrah,no
+2022-10,مهر 1401,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,392.5,2.61,,observed_hamrah,no
+2022-11,آبان 1401,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,417.0,6.24,,observed_hamrah,no
+2022-12,آذر 1401,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,503.2,20.68,,observed_calibrated_bama,no
+2023-01,دی 1401,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,520.0,3.33,50.53,observed_hamrah,no
+2023-02,بهمن 1401,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,610.0,17.31,78.62,observed_hamrah,no
+2023-03,اسفند 1401,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,595.0,-2.46,74.59,observed_hamrah,no
+2023-04,فروردین 1402,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,735.0,23.53,104.17,observed_hamrah,no
+2023-05,اردیبهشت 1402,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,622.5,-15.31,66.0,observed_hamrah,no
+2023-06,خرداد 1402,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,622.5,0.0,63.82,observed_hamrah,no
+2023-07,تیر 1402,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,545.0,-12.45,46.38,observed_hamrah,no
+2023-08,مرداد 1402,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,570.0,4.59,44.12,observed_hamrah,no
+2023-09,شهریور 1402,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,582.4,2.17,52.25,interpolated_between_observations,yes
+2023-10,مهر 1402,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,595.0,2.17,51.59,observed_hamrah,yes
+2023-11,آبان 1402,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,591.6,-0.57,41.87,observed_calibrated_bama,no
+2023-12,آذر 1402,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,590.0,-0.27,17.25,observed_hamrah,no
+2024-01,دی 1402,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,696.6,18.08,33.97,observed_calibrated_bama,no
+2024-02,بهمن 1402,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,703.3,0.95,15.29,observed_calibrated_bama,no
+2024-03,اسفند 1402,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,724.5,3.01,21.76,observed_calibrated_bama,no
+2024-04,فروردین 1403,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,790.0,9.04,7.48,observed_hamrah,no
+2024-05,اردیبهشت 1403,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,742.5,-6.01,19.28,observed_hamrah,no
+2024-06,خرداد 1403,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,761.9,2.61,22.39,observed_calibrated_bama,no
+2024-07,تیر 1403,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,780.0,2.38,43.12,observed_hamrah,no
+2024-08,مرداد 1403,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,754.4,-3.28,32.35,observed_calibrated_bama,no
+2024-09,شهریور 1403,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,752.2,-0.29,29.16,observed_calibrated_bama,no
+2024-10,مهر 1403,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,745.0,-0.96,25.21,observed_hamrah,no
+2024-11,آبان 1403,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,825.0,10.74,39.46,observed_hamrah,no
+2024-12,آذر 1403,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,825.0,0.0,39.83,observed_hamrah,no
+2025-01,دی 1403,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,830.1,0.61,19.15,observed_calibrated_bama,no
+2025-02,بهمن 1403,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,860.0,3.61,22.28,observed_hamrah,no
+2025-03,اسفند 1403,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,860.0,0.0,18.71,observed_calibrated_bama,no
+2025-04,فروردین 1404,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,930.0,8.14,17.72,observed_hamrah,no
+2025-05,اردیبهشت 1404,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,959.5,3.18,29.23,interpolated_between_observations,yes
+2025-06,خرداد 1404,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,990.0,3.18,29.94,observed_hamrah,yes
+2025-07,تیر 1404,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,960.0,-3.03,23.08,observed_hamrah,no
+2025-08,مرداد 1404,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,930.0,-3.12,23.27,observed_hamrah,no
+2025-09,شهریور 1404,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,1013.7,9.0,34.77,interpolated_between_observations,yes
+2025-10,مهر 1404,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,1105.0,9.0,48.32,observed_hamrah,yes
+2025-11,آبان 1404,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,1221.4,10.53,48.05,interpolated_between_observations,yes
+2025-12,آذر 1404,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,1350.0,10.53,63.64,observed_hamrah,yes
+2026-01,دی 1404,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,1469.7,8.87,77.06,interpolated_between_observations,yes
+2026-02,بهمن 1404,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,1600.0,8.87,86.05,observed_hamrah,yes
+2026-03,اسفند 1404,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,1918.3,19.9,123.06,interpolated_between_observations,yes
+2026-04,فروردین 1405,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,2300.0,19.9,147.31,observed_hamrah,yes
+2026-05,اردیبهشت 1405,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,2250.0,-2.17,134.49,observed_hamrah,no
+2026-06,خرداد 1405,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,2015.0,-10.44,103.54,observed_hamrah,no
+2026-07,تیر 1405,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,2015.0,0.0,109.9,observed_hamrah,no
+2026-08,مرداد 1405,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,2015.0,0.0,116.67,observed_hamrah,no
+2026-09,شهریور 1405,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,2315.0,14.89,128.36,observed_hamrah,no
+2026-10,مهر 1405,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,2598.8,12.26,135.18,interpolated_between_observations,yes
+2026-11,آبان 1405,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,2917.4,12.26,138.86,interpolated_between_observations,yes
+2026-12,آذر 1405,domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,3275.0,12.26,142.59,observed_hamrah,yes
+2022-01,دی 1400,montage_suv,چینی/مونتاژی و کراس‌اور,684.6,,,observed_calibrated_bama,no
+2022-02,بهمن 1400,montage_suv,چینی/مونتاژی و کراس‌اور,690.0,0.79,,observed_hamrah,no
+2022-03,اسفند 1400,montage_suv,چینی/مونتاژی و کراس‌اور,677.0,-1.88,,observed_calibrated_bama,no
+2022-04,فروردین 1401,montage_suv,چینی/مونتاژی و کراس‌اور,710.0,4.87,,observed_hamrah,no
+2022-05,اردیبهشت 1401,montage_suv,چینی/مونتاژی و کراس‌اور,750.0,5.63,,observed_hamrah,no
+2022-06,خرداد 1401,montage_suv,چینی/مونتاژی و کراس‌اور,750.0,0.0,,observed_hamrah,no
+2022-07,تیر 1401,montage_suv,چینی/مونتاژی و کراس‌اور,760.3,1.37,,observed_calibrated_bama,no
+2022-08,مرداد 1401,montage_suv,چینی/مونتاژی و کراس‌اور,830.0,9.17,,observed_hamrah,no
+2022-09,شهریور 1401,montage_suv,چینی/مونتاژی و کراس‌اور,832.5,0.3,,observed_hamrah,no
+2022-10,مهر 1401,montage_suv,چینی/مونتاژی و کراس‌اور,825.0,-0.9,,observed_hamrah,no
+2022-11,آبان 1401,montage_suv,چینی/مونتاژی و کراس‌اور,880.0,6.67,,observed_hamrah,no
+2022-12,آذر 1401,montage_suv,چینی/مونتاژی و کراس‌اور,992.6,12.8,,observed_calibrated_bama,no
+2023-01,دی 1401,montage_suv,چینی/مونتاژی و کراس‌اور,1090.0,9.81,59.22,observed_hamrah,no
+2023-02,بهمن 1401,montage_suv,چینی/مونتاژی و کراس‌اور,1250.0,14.68,81.16,observed_hamrah,no
+2023-03,اسفند 1401,montage_suv,چینی/مونتاژی و کراس‌اور,1420.0,13.6,109.74,observed_hamrah,no
+2023-04,فروردین 1402,montage_suv,چینی/مونتاژی و کراس‌اور,1660.0,16.9,133.8,observed_hamrah,no
+2023-05,اردیبهشت 1402,montage_suv,چینی/مونتاژی و کراس‌اور,1595.0,-3.92,112.67,observed_hamrah,no
+2023-06,خرداد 1402,montage_suv,چینی/مونتاژی و کراس‌اور,1595.0,0.0,112.67,observed_hamrah,no
+2023-07,تیر 1402,montage_suv,چینی/مونتاژی و کراس‌اور,1400.0,-12.23,84.15,observed_hamrah,no
+2023-08,مرداد 1402,montage_suv,چینی/مونتاژی و کراس‌اور,1375.0,-1.79,65.66,observed_hamrah,no
+2023-09,شهریور 1402,montage_suv,چینی/مونتاژی و کراس‌اور,1334.4,-2.95,60.29,interpolated_between_observations,yes
+2023-10,مهر 1402,montage_suv,چینی/مونتاژی و کراس‌اور,1295.0,-2.95,56.97,observed_hamrah,yes
+2023-11,آبان 1402,montage_suv,چینی/مونتاژی و کراس‌اور,1357.9,4.86,54.31,observed_calibrated_bama,no
+2023-12,آذر 1402,montage_suv,چینی/مونتاژی و کراس‌اور,1310.0,-3.53,31.97,observed_hamrah,no
+2024-01,دی 1402,montage_suv,چینی/مونتاژی و کراس‌اور,1580.1,20.62,44.96,observed_calibrated_bama,no
+2024-02,بهمن 1402,montage_suv,چینی/مونتاژی و کراس‌اور,1547.9,-2.04,23.83,observed_calibrated_bama,no
+2024-03,اسفند 1402,montage_suv,چینی/مونتاژی و کراس‌اور,1612.3,4.16,13.54,observed_calibrated_bama,no
+2024-04,فروردین 1403,montage_suv,چینی/مونتاژی و کراس‌اور,1720.0,6.68,3.61,observed_hamrah,no
+2024-05,اردیبهشت 1403,montage_suv,چینی/مونتاژی و کراس‌اور,1750.0,1.74,9.72,observed_hamrah,no
+2024-06,خرداد 1403,montage_suv,چینی/مونتاژی و کراس‌اور,1712.2,-2.16,7.35,observed_calibrated_bama,no
+2024-07,تیر 1403,montage_suv,چینی/مونتاژی و کراس‌اور,1700.0,-0.71,21.43,observed_hamrah,no
+2024-08,مرداد 1403,montage_suv,چینی/مونتاژی و کراس‌اور,1631.3,-4.04,18.64,observed_calibrated_bama,no
+2024-09,شهریور 1403,montage_suv,چینی/مونتاژی و کراس‌اور,1624.2,-0.44,21.72,observed_calibrated_bama,no
+2024-10,مهر 1403,montage_suv,چینی/مونتاژی و کراس‌اور,1610.0,-0.87,24.32,observed_hamrah,no
+2024-11,آبان 1403,montage_suv,چینی/مونتاژی و کراس‌اور,1690.0,4.97,24.45,observed_hamrah,no
+2024-12,آذر 1403,montage_suv,چینی/مونتاژی و کراس‌اور,1690.0,0.0,29.01,observed_hamrah,no
+2025-01,دی 1403,montage_suv,چینی/مونتاژی و کراس‌اور,1704.5,0.86,7.88,observed_calibrated_bama,no
+2025-02,بهمن 1403,montage_suv,چینی/مونتاژی و کراس‌اور,1845.0,8.24,19.19,observed_hamrah,no
+2025-03,اسفند 1403,montage_suv,چینی/مونتاژی و کراس‌اور,1845.0,0.0,14.44,observed_calibrated_bama,no
+2025-04,فروردین 1404,montage_suv,چینی/مونتاژی و کراس‌اور,2070.0,12.2,20.35,observed_hamrah,no
+2025-05,اردیبهشت 1404,montage_suv,چینی/مونتاژی و کراس‌اور,2089.9,0.96,19.42,interpolated_between_observations,yes
+2025-06,خرداد 1404,montage_suv,چینی/مونتاژی و کراس‌اور,2110.0,0.96,23.23,observed_hamrah,yes
+2025-07,تیر 1404,montage_suv,چینی/مونتاژی و کراس‌اور,2150.0,1.9,26.47,observed_hamrah,no
+2025-08,مرداد 1404,montage_suv,چینی/مونتاژی و کراس‌اور,2130.0,-0.93,30.57,observed_hamrah,no
+2025-09,شهریور 1404,montage_suv,چینی/مونتاژی و کراس‌اور,2312.2,8.55,42.36,interpolated_between_observations,yes
+2025-10,مهر 1404,montage_suv,چینی/مونتاژی و کراس‌اور,2510.0,8.55,55.9,observed_hamrah,yes
+2025-11,آبان 1404,montage_suv,چینی/مونتاژی و کراس‌اور,2721.1,8.41,61.01,interpolated_between_observations,yes
+2025-12,آذر 1404,montage_suv,چینی/مونتاژی و کراس‌اور,2950.0,8.41,74.56,observed_hamrah,yes
+2026-01,دی 1404,montage_suv,چینی/مونتاژی و کراس‌اور,3370.1,14.24,97.72,interpolated_between_observations,yes
+2026-02,بهمن 1404,montage_suv,چینی/مونتاژی و کراس‌اور,3850.0,14.24,108.67,observed_hamrah,yes
+2026-03,اسفند 1404,montage_suv,چینی/مونتاژی و کراس‌اور,4173.9,8.41,126.23,interpolated_between_observations,yes
+2026-04,فروردین 1405,montage_suv,چینی/مونتاژی و کراس‌اور,4525.0,8.41,118.6,observed_hamrah,yes
+2026-05,اردیبهشت 1405,montage_suv,چینی/مونتاژی و کراس‌اور,5400.0,19.34,158.39,observed_hamrah,no
+2026-06,خرداد 1405,montage_suv,چینی/مونتاژی و کراس‌اور,5000.0,-7.41,136.97,observed_hamrah,no
+2026-07,تیر 1405,montage_suv,چینی/مونتاژی و کراس‌اور,5000.0,0.0,132.56,observed_hamrah,no
+2026-08,مرداد 1405,montage_suv,چینی/مونتاژی و کراس‌اور,4900.0,-2.0,130.05,observed_hamrah,no
+2026-09,شهریور 1405,montage_suv,چینی/مونتاژی و کراس‌اور,5600.0,14.29,142.19,observed_hamrah,no
+2026-10,مهر 1405,montage_suv,چینی/مونتاژی و کراس‌اور,6300.4,12.51,151.01,interpolated_between_observations,yes
+2026-11,آبان 1405,montage_suv,چینی/مونتاژی و کراس‌اور,7088.4,12.51,160.5,interpolated_between_observations,yes
+2026-12,آذر 1405,montage_suv,چینی/مونتاژی و کراس‌اور,7975.0,12.51,170.34,observed_hamrah,yes
+2022-01,دی 1400,imported,وارداتی/برند خارجی,1991.9,,,observed_calibrated_bama,no
+2022-02,بهمن 1400,imported,وارداتی/برند خارجی,2040.0,2.41,,observed_hamrah,no
+2022-03,اسفند 1400,imported,وارداتی/برند خارجی,1997.8,-2.07,,observed_calibrated_bama,no
+2022-04,فروردین 1401,imported,وارداتی/برند خارجی,2040.0,2.11,,observed_hamrah,no
+2022-05,اردیبهشت 1401,imported,وارداتی/برند خارجی,2140.0,4.9,,observed_hamrah,no
+2022-06,خرداد 1401,imported,وارداتی/برند خارجی,2140.0,0.0,,observed_hamrah,no
+2022-07,تیر 1401,imported,وارداتی/برند خارجی,2379.7,11.2,,observed_calibrated_bama,no
+2022-08,مرداد 1401,imported,وارداتی/برند خارجی,2400.0,0.85,,observed_hamrah,no
+2022-09,شهریور 1401,imported,وارداتی/برند خارجی,2420.0,0.83,,observed_hamrah,no
+2022-10,مهر 1401,imported,وارداتی/برند خارجی,2440.0,0.83,,observed_hamrah,no
+2022-11,آبان 1401,imported,وارداتی/برند خارجی,2600.0,6.56,,observed_hamrah,no
+2022-12,آذر 1401,imported,وارداتی/برند خارجی,3097.8,19.15,,observed_calibrated_bama,no
+2023-01,دی 1401,imported,وارداتی/برند خارجی,3650.0,17.82,83.24,observed_hamrah,no
+2023-02,بهمن 1401,imported,وارداتی/برند خارجی,4125.0,13.01,102.21,observed_hamrah,no
+2023-03,اسفند 1401,imported,وارداتی/برند خارجی,4425.0,7.27,121.49,observed_hamrah,no
+2023-04,فروردین 1402,imported,وارداتی/برند خارجی,4200.0,-5.08,105.88,observed_hamrah,no
+2023-05,اردیبهشت 1402,imported,وارداتی/برند خارجی,4400.0,4.76,105.61,observed_hamrah,no
+2023-06,خرداد 1402,imported,وارداتی/برند خارجی,4400.0,0.0,105.61,observed_hamrah,no
+2023-07,تیر 1402,imported,وارداتی/برند خارجی,4050.0,-7.95,70.19,observed_hamrah,no
+2023-08,مرداد 1402,imported,وارداتی/برند خارجی,4050.0,0.0,68.75,observed_hamrah,no
+2023-09,شهریور 1402,imported,وارداتی/برند خارجی,3948.7,-2.5,63.17,interpolated_between_observations,yes
+2023-10,مهر 1402,imported,وارداتی/برند خارجی,3850.0,-2.5,57.79,observed_hamrah,yes
+2023-11,آبان 1402,imported,وارداتی/برند خارجی,3874.9,0.65,49.04,interpolated_between_observations,yes
+2023-12,آذر 1402,imported,وارداتی/برند خارجی,3900.0,0.65,25.89,observed_hamrah,yes
+2024-01,دی 1402,imported,وارداتی/برند خارجی,4019.4,3.06,10.12,interpolated_between_observations,yes
+2024-02,بهمن 1402,imported,وارداتی/برند خارجی,4142.5,3.06,0.42,interpolated_between_observations,yes
+2024-03,اسفند 1402,imported,وارداتی/برند خارجی,4269.3,3.06,-3.52,interpolated_between_observations,yes
+2024-04,فروردین 1403,imported,وارداتی/برند خارجی,4400.0,3.06,4.76,observed_hamrah,yes
+2024-05,اردیبهشت 1403,imported,وارداتی/برند خارجی,4020.0,-8.64,-8.64,observed_hamrah,no
+2024-06,خرداد 1403,imported,وارداتی/برند خارجی,3702.5,-7.9,-15.85,interpolated_between_observations,yes
+2024-07,تیر 1403,imported,وارداتی/برند خارجی,3410.0,-7.9,-15.8,observed_hamrah,yes
+2024-08,مرداد 1403,imported,وارداتی/برند خارجی,3372.9,-1.09,-16.72,interpolated_between_observations,yes
+2024-09,شهریور 1403,imported,وارداتی/برند خارجی,3336.3,-1.09,-15.51,interpolated_between_observations,yes
+2024-10,مهر 1403,imported,وارداتی/برند خارجی,3300.0,-1.09,-14.29,observed_hamrah,yes
+2024-11,آبان 1403,imported,وارداتی/برند خارجی,3225.0,-2.27,-16.77,observed_hamrah,no
+2024-12,آذر 1403,imported,وارداتی/برند خارجی,3225.0,0.0,-17.31,observed_hamrah,no
+2025-01,دی 1403,imported,وارداتی/برند خارجی,3199.9,-0.78,-20.39,interpolated_between_observations,yes
+2025-02,بهمن 1403,imported,وارداتی/برند خارجی,3175.0,-0.78,-23.35,observed_hamrah,yes
+2025-03,اسفند 1403,imported,وارداتی/برند خارجی,3149.9,-0.79,-26.22,interpolated_between_observations,yes
+2025-04,فروردین 1404,imported,وارداتی/برند خارجی,3125.0,-0.79,-28.98,observed_hamrah,yes
+2025-05,اردیبهشت 1404,imported,وارداتی/برند خارجی,3211.3,2.76,-20.12,interpolated_between_observations,yes
+2025-06,خرداد 1404,imported,وارداتی/برند خارجی,3300.0,2.76,-10.87,observed_hamrah,yes
+2025-07,تیر 1404,imported,وارداتی/برند خارجی,3400.0,3.03,-0.29,observed_hamrah,no
+2025-08,مرداد 1404,imported,وارداتی/برند خارجی,3350.0,-1.47,-0.68,observed_hamrah,no
+2025-09,شهریور 1404,imported,وارداتی/برند خارجی,3520.7,5.09,5.53,interpolated_between_observations,yes
+2025-10,مهر 1404,imported,وارداتی/برند خارجی,3700.0,5.09,12.12,observed_hamrah,yes
+2025-11,آبان 1404,imported,وارداتی/برند خارجی,4034.8,9.05,25.11,interpolated_between_observations,yes
+2025-12,آذر 1404,imported,وارداتی/برند خارجی,4400.0,9.05,36.43,observed_hamrah,yes
+2026-01,دی 1404,imported,وارداتی/برند خارجی,4963.9,12.82,55.13,interpolated_between_observations,yes
+2026-02,بهمن 1404,imported,وارداتی/برند خارجی,5600.0,12.82,76.38,observed_hamrah,yes
+2026-03,اسفند 1404,imported,وارداتی/برند خارجی,5748.0,2.64,82.48,interpolated_between_observations,yes
+2026-04,فروردین 1405,imported,وارداتی/برند خارجی,5900.0,2.64,88.8,observed_hamrah,yes
+2026-05,اردیبهشت 1405,imported,وارداتی/برند خارجی,8000.0,35.59,149.12,observed_hamrah,no
+2026-06,خرداد 1405,imported,وارداتی/برند خارجی,7300.0,-8.75,121.21,observed_hamrah,no
+2026-07,تیر 1405,imported,وارداتی/برند خارجی,7300.0,0.0,114.71,observed_hamrah,no
+2026-08,مرداد 1405,imported,وارداتی/برند خارجی,7200.0,-1.37,114.93,observed_hamrah,no
+2026-09,شهریور 1405,imported,وارداتی/برند خارجی,7700.0,6.94,118.71,observed_hamrah,no
+2026-10,مهر 1405,imported,وارداتی/برند خارجی,9049.6,17.53,144.58,interpolated_between_observations,yes
+2026-11,آبان 1405,imported,وارداتی/برند خارجی,10635.8,17.53,163.6,interpolated_between_observations,yes
+2026-12,آذر 1405,imported,وارداتی/برند خارجی,12500.0,17.53,184.09,observed_hamrah,yes
+2022-01,دی 1400,luxury,لوکس,6700.0,,,backfilled_from_next_observed,yes
+2022-02,بهمن 1400,luxury,لوکس,6700.0,0.0,,observed_hamrah,yes
+2022-03,اسفند 1400,luxury,لوکس,6700.0,-0.0,,interpolated_between_observations,yes
+2022-04,فروردین 1401,luxury,لوکس,6700.0,0.0,,observed_hamrah,yes
+2022-05,اردیبهشت 1401,luxury,لوکس,6900.0,2.99,,observed_hamrah,no
+2022-06,خرداد 1401,luxury,لوکس,6900.0,0.0,,observed_hamrah,no
+2022-07,تیر 1401,luxury,لوکس,7383.1,7.0,,interpolated_between_observations,yes
+2022-08,مرداد 1401,luxury,لوکس,7900.0,7.0,,observed_hamrah,yes
+2022-09,شهریور 1401,luxury,لوکس,7500.0,-5.06,,observed_hamrah,no
+2022-10,مهر 1401,luxury,لوکس,8000.0,6.67,,observed_hamrah,no
+2022-11,آبان 1401,luxury,لوکس,8000.0,0.0,,observed_hamrah,no
+2022-12,آذر 1401,luxury,لوکس,8944.3,11.8,,interpolated_between_observations,yes
+2023-01,دی 1401,luxury,لوکس,10000.0,11.8,49.25,observed_hamrah,yes
+2023-02,بهمن 1401,luxury,لوکس,10000.0,0.0,49.25,observed_hamrah,no
+2023-03,اسفند 1401,luxury,لوکس,10000.0,0.0,49.25,observed_hamrah,no
+2023-04,فروردین 1402,luxury,لوکس,10500.0,5.0,56.72,observed_hamrah,no
+2023-05,اردیبهشت 1402,luxury,لوکس,12500.0,19.05,81.16,observed_hamrah,no
+2023-06,خرداد 1402,luxury,لوکس,12500.0,0.0,81.16,observed_hamrah,no
+2023-07,تیر 1402,luxury,لوکس,11250.0,-10.0,52.38,observed_hamrah,no
+2023-08,مرداد 1402,luxury,لوکس,11250.0,0.0,42.41,observed_hamrah,no
+2023-09,شهریور 1402,luxury,لوکس,11250.0,-0.0,50.0,interpolated_between_observations,yes
+2023-10,مهر 1402,luxury,لوکس,11250.0,0.0,40.62,observed_hamrah,yes
+2023-11,آبان 1402,luxury,لوکس,11250.0,-0.0,40.62,interpolated_between_observations,yes
+2023-12,آذر 1402,luxury,لوکس,11250.0,0.0,25.78,observed_hamrah,yes
+2024-01,دی 1402,luxury,لوکس,11433.0,1.63,14.33,interpolated_between_observations,yes
+2024-02,بهمن 1402,luxury,لوکس,11619.0,1.63,16.19,interpolated_between_observations,yes
+2024-03,اسفند 1402,luxury,لوکس,11807.9,1.63,18.08,interpolated_between_observations,yes
+2024-04,فروردین 1403,luxury,لوکس,12000.0,1.63,14.29,observed_hamrah,yes
+2024-05,اردیبهشت 1403,luxury,لوکس,18000.0,50.0,44.0,observed_hamrah,no
+2024-06,خرداد 1403,luxury,لوکس,18000.0,0.0,44.0,interpolated_between_observations,yes
+2024-07,تیر 1403,luxury,لوکس,18000.0,-0.0,60.0,observed_hamrah,yes
+2024-08,مرداد 1403,luxury,لوکس,18000.0,0.0,60.0,interpolated_between_observations,yes
+2024-09,شهریور 1403,luxury,لوکس,18000.0,0.0,60.0,interpolated_between_observations,yes
+2024-10,مهر 1403,luxury,لوکس,18000.0,-0.0,60.0,observed_hamrah,yes
+2024-11,آبان 1403,luxury,لوکس,12750.0,-29.17,13.33,observed_hamrah,no
+2024-12,آذر 1403,luxury,لوکس,12750.0,0.0,13.33,observed_hamrah,no
+2025-01,دی 1403,luxury,لوکس,8746.4,-31.4,-23.5,interpolated_between_observations,yes
+2025-02,بهمن 1403,luxury,لوکس,6000.0,-31.4,-48.36,observed_hamrah,yes
+2025-03,اسفند 1403,luxury,لوکس,5796.6,-3.39,-50.91,interpolated_between_observations,yes
+2025-04,فروردین 1404,luxury,لوکس,5600.0,-3.39,-53.33,observed_hamrah,yes
+2025-05,اردیبهشت 1404,luxury,لوکس,5649.8,0.89,-68.61,interpolated_between_observations,yes
+2025-06,خرداد 1404,luxury,لوکس,5700.0,0.89,-68.33,observed_hamrah,yes
+2025-07,تیر 1404,luxury,لوکس,5700.0,0.0,-68.33,observed_hamrah,no
+2025-08,مرداد 1404,luxury,لوکس,5200.0,-8.77,-71.11,observed_hamrah,no
+2025-09,شهریور 1404,luxury,لوکس,5723.6,10.07,-68.2,interpolated_between_observations,yes
+2025-10,مهر 1404,luxury,لوکس,6300.0,10.07,-65.0,observed_hamrah,yes
+2025-11,آبان 1404,luxury,لوکس,6781.6,7.64,-46.81,interpolated_between_observations,yes
+2025-12,آذر 1404,luxury,لوکس,7300.0,7.64,-42.75,observed_hamrah,yes
+2026-01,دی 1404,luxury,لوکس,8327.7,14.08,-4.79,interpolated_between_observations,yes
+2026-02,بهمن 1404,luxury,لوکس,9500.0,14.08,58.33,observed_hamrah,yes
+2026-03,اسفند 1404,luxury,لوکس,9500.0,-0.0,63.89,interpolated_between_observations,yes
+2026-04,فروردین 1405,luxury,لوکس,9500.0,0.0,69.64,observed_hamrah,yes
+2026-05,اردیبهشت 1405,luxury,لوکس,14500.0,52.63,156.65,observed_hamrah,no
+2026-06,خرداد 1405,luxury,لوکس,12000.0,-17.24,110.53,observed_hamrah,no
+2026-07,تیر 1405,luxury,لوکس,12000.0,0.0,110.53,observed_hamrah,no
+2026-08,مرداد 1405,luxury,لوکس,11750.0,-2.08,125.96,observed_hamrah,no
+2026-09,شهریور 1405,luxury,لوکس,14500.0,23.4,153.34,observed_hamrah,no
+2026-10,مهر 1405,luxury,لوکس,17187.7,18.54,172.82,interpolated_between_observations,yes
+2026-11,آبان 1405,luxury,لوکس,20373.6,18.54,200.42,interpolated_between_observations,yes
+2026-12,آذر 1405,luxury,لوکس,24150.0,18.54,230.82,observed_hamrah,yes

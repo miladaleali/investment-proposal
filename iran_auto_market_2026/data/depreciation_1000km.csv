@@ -1,0 +1,26 @@
+﻿class_code,class_fa,model,brand_en,model_fa,trim,model_year,price_km0_toman,price_km1000_toman,loss_toman,depreciation_pct,source_url,valuation_date
+economic,اقتصادی/شهری,ساینا S - ESP 1405,saipa,ساینا,S - ESP,1405,2000000000,1990000000,10000000,0.5,https://www.hamrah-mechanic.com/carprice/saipa/saina/1405/2691/,2026-12-24
+economic,اقتصادی/شهری,کوییک S 1405,saipa,کوییک,S,1405,1950000000,1943000000,7000000,0.359,https://www.hamrah-mechanic.com/carprice/saipa/quick/1405/2603/,2026-12-24
+economic,اقتصادی/شهری,سهند S 1405,saipa,سهند,S,1405,2229000000,2225000000,4000000,0.179,https://www.hamrah-mechanic.com/carprice/saipa/sahand/1405/2756/,2026-12-24
+economic,اقتصادی/شهری,پراید 151 GX 1405,saipa,پراید 151,GX,1405,1750000000,1741000000,9000000,0.514,https://www.hamrah-mechanic.com/carprice/saipa/pride151/1405/2931/,2026-12-24
+domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,پژو 207 اتوماتیک پانوراما TU5P 1405,irankhodro,پژو 207,اتوماتیک سقف شیشه ای - TU5P,1405,4250000000,4242000000,8000000,0.188,https://www.hamrah-mechanic.com/carprice/irankhodro/peugeot207/1405/2884/,2026-12-24
+domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,تارا اتومات V4 1405,irankhodro,تارا,اتومات V4,1405,4000000000,3974000000,26000000,0.65,https://www.hamrah-mechanic.com/carprice/irankhodro/tara/1405/2669/,2026-12-24
+domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,دنا پلاس توربو اتوماتیک آپشنال 1405,irankhodro,دنا پلاس,توربو اتوماتیک - آپشنال,1405,4450000000,4413000000,37000000,0.831,https://www.hamrah-mechanic.com/carprice/irankhodro/denaplus/1405/2735/,2026-12-24
+domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,شاهین اتومات 1405,saipa,شاهین,اتومات,1405,3500000000,3470000000,30000000,0.857,https://www.hamrah-mechanic.com/carprice/saipa/shahin/1405/2668/,2026-12-24
+domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,اطلس پلاس اتوماتیک 1405,saipa,اطلس,پلاس اتوماتیک,1405,3000000000,2996000000,4000000,0.133,https://www.hamrah-mechanic.com/carprice/saipa/atlas/1405/2865/,2026-12-24
+domestic_mid,سدان و هاچ‌بک میان‌رده داخلی,رانا پلاس TU5P 1405,irankhodro,رانا,پلاس TU5P,1405,2680000000,2679000000,1000000,0.037,https://www.hamrah-mechanic.com/carprice/irankhodro/runna/1405/2882/,2026-12-24
+montage_suv,چینی/مونتاژی و کراس‌اور,هایما S5 پرو توربو 1405,haima,S5,پرو توربو 1500,1405,6050000000,5965000000,85000000,1.405,https://www.hamrah-mechanic.com/carprice/haima/haimas5/1405/2857/,2026-12-24
+montage_suv,چینی/مونتاژی و کراس‌اور,کی ام سی SR3 1405,kmc,SR3,موتور 1600,1405,5400000000,5279000000,121000000,2.241,https://www.hamrah-mechanic.com/carprice/kmc/sr3/1405/2849/,2026-12-24
+montage_suv,چینی/مونتاژی و کراس‌اور,لاماری نئو 1405,lamari,نئو,1500توربو,1405,6100000000,6031000000,69000000,1.131,https://www.hamrah-mechanic.com/carprice/lamari/neo/1405/2972/,2026-12-24
+montage_suv,چینی/مونتاژی و کراس‌اور,فیدلیتی الیت 5 نفره 1405,bahmangroup,فیدلیتی,الیت 5 نفره,1405,8200000000,8088000000,112000000,1.366,https://www.hamrah-mechanic.com/carprice/bahmangroup/fidelity/1405/2830/,2026-12-24
+montage_suv,چینی/مونتاژی و کراس‌اور,ام وی ام X5 توربو 1405,mvm,X5,توربو 1500,1405,6100000000,6000000000,100000000,1.639,https://www.hamrah-mechanic.com/carprice/mvm/x5/1405/3029/,2026-12-24
+imported,وارداتی/برند خارجی,تویوتا کرولا هیبرید الیت 2026,toyota,کرولا,هیبرید موتور 1800 الیت,2026,9650000000,9632000000,18000000,0.187,https://www.hamrah-mechanic.com/carprice/toyota/corolla/2026/3000/,2026-12-24
+imported,وارداتی/برند خارجی,کیا K3 2025,kia,K3,موتور 1500,2025,8600000000,8591000000,9000000,0.105,https://www.hamrah-mechanic.com/carprice/kia/k3/2025/2893/,2026-12-24
+imported,وارداتی/برند خارجی,هیوندای النترا 2026,hyundai,النترا,موتور 1500 هرمس,2026,9520000000,9480000000,40000000,0.42,https://www.hamrah-mechanic.com/carprice/hyundai/elantra/2026/3026/,2026-12-24
+imported,وارداتی/برند خارجی,سوزوکی ویتارا هیبرید 2025,suzuki,ویتارا,هیبرید تک دیفرانسیل,2025,10500000000,10448000000,52000000,0.495,https://www.hamrah-mechanic.com/carprice/suzuki/vitara/2025/2828/,2026-12-24
+imported,وارداتی/برند خارجی,نیسان قشقایی آنر 2026,nissan,قشقایی,آنر,2026,10712000000,10661000000,51000000,0.476,https://www.hamrah-mechanic.com/carprice/nissan/qashqai/2026/2860/,2026-12-24
+imported,وارداتی/برند خارجی,سیتروئن C3-XR 1405,citroen,C3-XR,V1,1405,5574000000,5570000000,4000000,0.072,https://www.hamrah-mechanic.com/carprice/citroen/c3-xr/1405/2963/,2026-12-24
+luxury,لوکس,بی ام و X3 xDrive 30L 2026,bmw,X3,xDrive 30L,2026,28000000000,27849000000,151000000,0.539,https://www.hamrah-mechanic.com/carprice/bmw/x3/2026/2995/,2026-12-24
+luxury,لوکس,مرسدس C 200L 2025,mercedesbenz,C,200L,2025,23500000000,23292000000,208000000,0.885,https://www.hamrah-mechanic.com/carprice/mercedesbenz/cclass/2025/2896/,2026-12-24
+luxury,لوکس,آئودی A3L 2025,audi,A3L,توربو1500,2025,15000000000,14984000000,16000000,0.107,https://www.hamrah-mechanic.com/carprice/audi/a3l/2025/2934/,2026-12-24
+luxury,لوکس,لکسوس NX 350H 2026,lexus,NX هیبرید,350H,2026,43000000000,41000000000,2000000000,4.651,https://www.hamrah-mechanic.com/carprice/lexus/nxhybrid/2026/3075/,2026-12-24
